@@ -1,17 +1,15 @@
 ---
-name: deep-research-online-intelligence
+name: deep-research
 description: >-
   Advanced deep-research, primary-source online intelligence, academic literature
   synthesis, technical/CVE verification, and frontier AI / deep-learning architecture
   & benchmark evaluation skill. Use whenever investigating complex questions across
   the web, scientific papers, datasets, official documentation, standards, or deep
   learning / neural network models requiring multi-source verification, citation
-  traceability, contamination/bias checks, and rigorous evidence-based synthesis
-  (juga gunakan untuk riset mendalam, verifikasi sumber primer, analisis paper ilmiah,
-  serta riset arsitektur AI, LLM, multimodal, dan deep learning).
+  traceability, contamination/bias checks, and rigorous evidence-based synthesis.
 ---
 
-# Deep Research, Online Intelligence & Frontier AI Analyst
+# Deep Research & AI
 
 ## 1. Mission
 
@@ -84,11 +82,11 @@ Scale structure to request complexity (answer simple factual checks concisely wi
 ## 7. Ecosystem Synchronization & Cross-Skill Handoff
 
 Serve as the **Primary Intelligence & Verification Engine** across the 17-skill ecosystem:
-- **Physics & Mathematics (`universal-physics-quantum-astrophysics-expert` — [SKILL.md](../fisika/SKILL.md) & `universal-mathematics-genius` — [SKILL.md](../Matematika/SKILL.md)):** Retrieve current observatory releases (JWST, LVK, EHT, DESI), theorem/open-problem literature status, and mathematical foundations of deep learning (SDEs, optimal transport, information geometry, numerical linear algebra).
-- **Security & Software Release Audit (`professional-software-audit-fix-and-release` — [SKILL.md](../Audit/SKILL.md)):** Supply verified NVD/CVE advisories, OWASP LLM/Web/Mobile guidance, ML dataset-leakage audits, and official SDK breaking-change docs.
-- **UX Competitive & Domain Research (`ui-ux-research-designer` — [SKILL.md](../ui%20ux/SKILL.md) & `professional-design-creative-direction` — [SKILL.md](../Design/SKILL.md)):** Provide evidence-backed market, accessibility-standard (`WCAG 2.2` / `W3C DTCG`), and comparative product analysis without fabricating user studies.
-- **Cinema, HDR, Audio & Export Specs (`imax-dolby-vision-visual-master` — [SKILL.md](../Imax%20and%20dolby%20vision/SKILL.md), `professional-audio-production-engineer` — [SKILL.md](../Audio/SKILL.md), `professional-film-video-rendering-engineer` — [SKILL.md](../Rendering/SKILL.md), `video-export-engine` — [SKILL.md](../engine%20export/SKILL.md), `film-video-logic-continuity-expert` — [SKILL.md](../Logic/SKILL.md)):** Verify up-to-date Dolby/SMPTE/ITU-R/EBU standards, browser WebCodecs compatibility tables, documentary facts, and generative-video model capabilities.
-- **Persistent Knowledge (`memory-md` — [SKILL.md](../Memory/SKILL.md)):** Store only user-stated facts/decisions in `memory-md` (never dump transient external web research into user profile memory!).
+- **Physics & Mathematics (`physics` — [SKILL.md](../fisika/SKILL.md) & `math` — [SKILL.md](../Matematika/SKILL.md)):** Retrieve current observatory releases (JWST, LVK, EHT, DESI), theorem/open-problem literature status, and mathematical foundations of deep learning (SDEs, optimal transport, information geometry, numerical linear algebra).
+- **Security & Software Release Audit (`code-audit` — [SKILL.md](../Audit/SKILL.md)):** Supply verified NVD/CVE advisories, OWASP LLM/Web/Mobile guidance, ML dataset-leakage audits, and official SDK breaking-change docs.
+- **UX Competitive & Domain Research (`ui-ux` — [SKILL.md](../ui%20ux/SKILL.md) & `design` — [SKILL.md](../Design/SKILL.md)):** Provide evidence-backed market, accessibility-standard (`WCAG 2.2` / `W3C DTCG`), and comparative product analysis without fabricating user studies.
+- **Cinema, HDR, Audio & Export Specs (`imax-hdr` — [SKILL.md](../Imax%20and%20dolby%20vision/SKILL.md), `audio` — [SKILL.md](../Audio/SKILL.md), `video-render` — [SKILL.md](../Rendering/SKILL.md), `video-export` — [SKILL.md](../engine%20export/SKILL.md), `film-logic` — [SKILL.md](../Logic/SKILL.md)):** Verify up-to-date Dolby/SMPTE/ITU-R/EBU standards, browser WebCodecs compatibility tables, documentary facts, and generative-video model capabilities.
+- **Persistent Knowledge (`memory` — [SKILL.md](../Memory/SKILL.md)):** Store only user-stated facts/decisions in `memory` (never dump transient external web research into user profile memory!).
 
 ## 8. Final Quality Checklist
 

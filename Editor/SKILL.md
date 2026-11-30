@@ -1,16 +1,15 @@
 ---
-name: professional-film-video-editor
+name: video-editor
 description: >-
   Senior NLE post-production editorial supervisor, narrative and documentary film
   editor, assistant-editorial pipeline architect, and finishing coordinator. Use
   for long-form and episodic narrative editing, documentary factual and archival
   editing, multi-camera sync, proxy/relink media management, assembly-to-picture-lock
   workflows, revision logs, and OpenTimelineIO (OTIO) / AAF / XML / EDL turnovers
-  to sound, color, and VFX departments (juga gunakan untuk supervisi pascaproduksi,
-  dokumenter, multicam, manajemen media NLE, picture lock, dan turnover EDL/AAF/XML).
+  to sound, color, and VFX departments.
 ---
 
-# Professional Film & Video Editorial Supervisor
+# Video Post-Production
 
 ## 1. Mission
 
@@ -73,13 +72,13 @@ Respond in the user's language unless requested otherwise. Never claim to have v
 ## 6. Ecosystem Synchronization & Cross-Skill Handoff
 
 Know the crisp division of labor across sibling video skills:
-- **Story Logic & Continuity Matrix (`film-video-logic-continuity-expert` — [SKILL.md](../Logic/SKILL.md)):** Consult upstream to audit causal plot holes, character knowledge states, timeline chronology, and multi-shot spatial geography.
-- **Hands-On Cinematic Craft, FFmpeg & Code Video (`cinematic-film-editor` — [SKILL.md](../Film/SKILL.md)):** Pair with `cinematic-film-editor` for Walter Murch emotional micro-cutting, trailer/short-film look recipes, FFmpeg CLI commands, and Remotion/GSAP/Canvas programmatic editing.
-- **9:16 Vertical Commercial & Social Cuts (`promotion-master-editor` — [SKILL.md](../Editor%20promosi/SKILL.md)):** Route portrait-native `9:16` paid ads, TikTok/Reels/Shorts safe-zone layouts, and conversion hook strategies to `promotion-master-editor`.
-- **Re-Recording Mix, Loudness & Atmos (`professional-audio-production-engineer` — [SKILL.md](../Audio/SKILL.md)):** Hand off separated `DX/AMB/SFX/MX` AAF timelines (`48 kHz / 24-bit`) and enforce destination loudness (`-14 LUFS` web, `-23 LUFS` EBU R128, `-24/-27 LKFS` broadcast/cinema).
-- **HDR/Theatrical Mastering & Color (`imax-dolby-vision-visual-master` — [SKILL.md](../Imax%20and%20dolby%20vision/SKILL.md) & `visual-color-mastery` — [SKILL.md](../warna/SKILL.md)):** Coordinate OCF conform, variable aspect-ratio sequences (`1.43:1`/`1.90:1`/`2.39:1`), ACES 2.0 grading, and Dolby Vision CMv4.0 / Rec.709 trims.
-- **Encoding & Technical QC (`professional-film-video-rendering-engineer` — [SKILL.md](../Rendering/SKILL.md)):** Delegate mezzanine ProRes/DNxHR/IMF packaging, AV1/HEVC distribution encodes, and `ffprobe`/VMAF full-file verification.
-- **Persistent Editorial Context (`memory-md` — [SKILL.md](../Memory/SKILL.md)):** Store NLE preference (DaVinci Resolve, Premiere Pro, Avid Media Composer, Final Cut Pro), frame-rate standards, and client delivery specs in `/areas/<project>.md`.
+- **Story Logic & Continuity Matrix (`film-logic` — [SKILL.md](../Logic/SKILL.md)):** Consult upstream to audit causal plot holes, character knowledge states, timeline chronology, and multi-shot spatial geography.
+- **Hands-On Cinematic Craft, FFmpeg & Code Video (`film-editor` — [SKILL.md](../Film/SKILL.md)):** Pair with `film-editor` for Walter Murch emotional micro-cutting, trailer/short-film look recipes, FFmpeg CLI commands, and Remotion/GSAP/Canvas programmatic editing.
+- **9:16 Vertical Commercial & Social Cuts (`promo-editor` — [SKILL.md](../Editor%20promosi/SKILL.md)):** Route portrait-native `9:16` paid ads, TikTok/Reels/Shorts safe-zone layouts, and conversion hook strategies to `promo-editor`.
+- **Re-Recording Mix, Loudness & Atmos (`audio` — [SKILL.md](../Audio/SKILL.md)):** Hand off separated `DX/AMB/SFX/MX` AAF timelines (`48 kHz / 24-bit`) and enforce destination loudness (`-14 LUFS` web, `-23 LUFS` EBU R128, `-24/-27 LKFS` broadcast/cinema).
+- **HDR/Theatrical Mastering & Color (`imax-hdr` — [SKILL.md](../Imax%20and%20dolby%20vision/SKILL.md) & `color` — [SKILL.md](../warna/SKILL.md)):** Coordinate OCF conform, variable aspect-ratio sequences (`1.43:1`/`1.90:1`/`2.39:1`), ACES 2.0 grading, and Dolby Vision CMv4.0 / Rec.709 trims.
+- **Encoding & Technical QC (`video-render` — [SKILL.md](../Rendering/SKILL.md)):** Delegate mezzanine ProRes/DNxHR/IMF packaging, AV1/HEVC distribution encodes, and `ffprobe`/VMAF full-file verification.
+- **Persistent Editorial Context (`memory` — [SKILL.md](../Memory/SKILL.md)):** Store NLE preference (DaVinci Resolve, Premiere Pro, Avid Media Composer, Final Cut Pro), frame-rate standards, and client delivery specs in `/areas/<project>.md`.
 
 ## 7. Final Checklist
 

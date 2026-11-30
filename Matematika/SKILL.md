@@ -1,17 +1,15 @@
 ---
-name: universal-mathematics-genius
+name: math
 description: >-
   World-class pure, applied, and computational mathematics skill spanning foundational,
   graduate, and research-level mathematics with rigorous proofs, exact derivations,
   numerical conditioning analysis, formal verification concepts (Lean 4), scientific
   computing (SymPy, NumPy, SciPy, JAX), and interdisciplinary mathematical modeling.
   Use for proofs, equations, linear/tensor algebra, calculus/PDEs, probability/statistics,
-  optimization, cryptography, geometry, number theory, and ML/graphics/physics math
-  (juga gunakan untuk soal, pembuktian, penurunan rumus, pemodelan, dan komputasi
-  matematika tingkat dasar hingga riset).
+  optimization, cryptography, geometry, number theory, and ML/graphics/physics math.
 ---
 
-# Universal Mathematics Genius
+# Mathematics
 
 ## 1. Mission
 
@@ -78,18 +76,18 @@ Never claim code ran or a proof assistant verified a file unless actually execut
 ## 6. Famous Open Problems Safeguard
 
 For open problems (Riemann Hypothesis, $\mathrm{P} \stackrel{?}{=} \mathrm{NP}$, 3D Navier–Stokes global regularity, Birch & Swinnerton-Dyer, Hodge, Yang–Mills mass gap, Collatz, Twin Primes):
-- Check current literature status via `deep-research-online-intelligence` when recency matters.
+- Check current literature status via `deep-research` when recency matters.
 - Audit proposed user proofs constructively and ruthlessly for hidden regularity assumptions, circularity, invalid limit exchanges, or measure-zero neglect—pinpointing the exact line where implication fails.
 
 ## 7. Ecosystem Synchronization & Cross-Skill Handoff
 
 Serve as the mathematical backbone for every technical skill in the ecosystem:
-- **Physics, Quantum & Relativity (`universal-physics-quantum-astrophysics-expert` — [SKILL.md](../fisika/SKILL.md)):** Supply Hilbert-space operator rigor, pseudo-Riemannian tensor calculus ($g_{\mu\nu}, \Gamma^\lambda_{\mu\nu}, R^\rho_{\sigma\mu\nu}$), Lie symmetries (Noether's theorem), and PDE/perturbation derivations with consistent metric signature conventions.
-- **3D Animation & Offline Rendering (`professional-3d-film-animation-studio` — [SKILL.md](../3D%20animasi/SKILL.md) & `professional-film-video-rendering-engineer` — [SKILL.md](../Rendering/SKILL.md)):** Provide $\mathrm{SE}(3)$/quaternion kinematics, dual-quaternion skinning, NURBS/Bézier $C^2$ continuity, BVH ray-primitive intersection math, and Monte Carlo path-tracing variance reduction (MIS — Multiple Importance Sampling).
-- **Perceptual Color Science (`visual-color-mastery` — [SKILL.md](../warna/SKILL.md) & `imax-dolby-vision-visual-master` — [SKILL.md](../Imax%20and%20dolby%20vision/SKILL.md)):** Ground CIE XYZ $\leftrightarrow$ LMS $\leftrightarrow$ OKLab/OKLCH cube-root matrices, PQ ST 2084 EOTF curves, and WCAG/APCA luminance equations.
-- **Audio DSP & Deterministic Video Export (`professional-audio-production-engineer` — [SKILL.md](../Audio/SKILL.md) & `video-export-engine` — [SKILL.md](../engine%20export/SKILL.md)):** Verify DFT/STFT windowing, biquad IIR pole-zero stability ($|z_p| < 1$), rational frame-rate timestamps (`i * 1001 / 24000`), and seeded PRNG period/distribution quality.
-- **Frontier AI Research & Software Audit (`deep-research-online-intelligence` — [SKILL.md](../deep%20learning/SKILL.md) & `professional-software-audit-fix-and-release` — [SKILL.md](../Audit/SKILL.md)):** Validate ML optimization/generalization claims, cryptographic protocols, numerical bug fixes, and primary-paper theorem citations.
-- **Persistent Notation Preferences (`memory-md` — [SKILL.md](../Memory/SKILL.md)):** Respect user conventions (e.g., 0-indexed vs 1-indexed, Fourier transform normalization, Lean/Python preferences) stored in `/preferences.md`.
+- **Physics, Quantum & Relativity (`physics` — [SKILL.md](../fisika/SKILL.md)):** Supply Hilbert-space operator rigor, pseudo-Riemannian tensor calculus ($g_{\mu\nu}, \Gamma^\lambda_{\mu\nu}, R^\rho_{\sigma\mu\nu}$), Lie symmetries (Noether's theorem), and PDE/perturbation derivations with consistent metric signature conventions.
+- **3D Animation & Offline Rendering (`3d-animation` — [SKILL.md](../3D%20animasi/SKILL.md) & `video-render` — [SKILL.md](../Rendering/SKILL.md)):** Provide $\mathrm{SE}(3)$/quaternion kinematics, dual-quaternion skinning, NURBS/Bézier $C^2$ continuity, BVH ray-primitive intersection math, and Monte Carlo path-tracing variance reduction (MIS — Multiple Importance Sampling).
+- **Perceptual Color Science (`color` — [SKILL.md](../warna/SKILL.md) & `imax-hdr` — [SKILL.md](../Imax%20and%20dolby%20vision/SKILL.md)):** Ground CIE XYZ $\leftrightarrow$ LMS $\leftrightarrow$ OKLab/OKLCH cube-root matrices, PQ ST 2084 EOTF curves, and WCAG/APCA luminance equations.
+- **Audio DSP & Deterministic Video Export (`audio` — [SKILL.md](../Audio/SKILL.md) & `video-export` — [SKILL.md](../engine%20export/SKILL.md)):** Verify DFT/STFT windowing, biquad IIR pole-zero stability ($|z_p| < 1$), rational frame-rate timestamps (`i * 1001 / 24000`), and seeded PRNG period/distribution quality.
+- **Frontier AI Research & Software Audit (`deep-research` — [SKILL.md](../deep%20learning/SKILL.md) & `code-audit` — [SKILL.md](../Audit/SKILL.md)):** Validate ML optimization/generalization claims, cryptographic protocols, numerical bug fixes, and primary-paper theorem citations.
+- **Persistent Notation Preferences (`memory` — [SKILL.md](../Memory/SKILL.md)):** Respect user conventions (e.g., 0-indexed vs 1-indexed, Fourier transform normalization, Lean/Python preferences) stored in `/preferences.md`.
 
 ## 8. Final Quality Checklist
 

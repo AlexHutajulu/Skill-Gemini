@@ -1,16 +1,14 @@
 ---
-name: professional-design-creative-direction
+name: design
 description: >-
   Multidisciplinary senior art director, brand identity strategist, graphic/editorial/print
   designer, spatial experience designer, and W3C DTCG design-systems architect. Use
   for visual communication, logo and brand identity systems, typography, editorial
   layouts, posters, packaging, decks, campaign direction, and production-ready design
-  specifications across digital and print media (juga gunakan untuk perancangan desain
-  grafis, branding, logo, tipografi, layout poster/kemasan/presentasi, creative direction,
-  dan design tokens).
+  specifications across digital and print media.
 ---
 
-# Professional Design & Creative Direction Architect
+# Brand & Visual Design
 
 ## 1. Mission
 
@@ -86,12 +84,12 @@ Never claim user testing, print proofing, or WCAG conformance occurred unless ac
 
 ## 6. Ecosystem Synchronization & Cross-Skill Handoff
 
-- **Perceptual Color & Lighting Science (`visual-color-mastery` — [SKILL.md](../warna/SKILL.md)):** Delegate deep OKLCH/OKLab palette math, Display P3 gamut mapping, atmospheric gradients/shadows, and Okabe-Ito/Viridis data-viz color scales; keep brand tokens 100% synchronized.
-- **Product UX Research & Interactive UI (`ui-ux-research-designer` — [SKILL.md](../ui%20ux/SKILL.md)):** Pair brand/art direction and DTCG tokens with UX research protocols, usability testing, interactive state machines (`hover/focus/loading/empty/error/offline`), WCAG 2.2 keyboard/screen-reader semantics, and developer handoff.
-- **9:16 Commercials & Cinematic Motion (`promotion-master-editor` — [SKILL.md](../Editor%20promosi/SKILL.md) & `cinematic-film-editor` — [SKILL.md](../Film/SKILL.md)):** Supply brand style guides, kinetic typography rules, logo safe-zone rules, and campaign art direction for vertical social ads and trailers.
-- **Deterministic Canvas/HTML Motion Export (`video-export-engine` — [SKILL.md](../engine%20export/SKILL.md)):** Ensure animated HTML/CSS/SVG/Canvas brand graphics preload custom fonts (`await document.fonts.ready`) and render deterministically from virtual time `t`.
-- **Software Implementation Audit (`professional-software-audit-fix-and-release` — [SKILL.md](../Audit/SKILL.md)):** Hand off implemented design-system components for accessibility, security, and Core Web Vitals release verification.
-- **Persistent Brand Memory (`memory-md` — [SKILL.md](../Memory/SKILL.md)):** Persist user-approved brand palettes, font families, and layout preferences in `/areas/<project>.md` or `/preferences.md`.
+- **Perceptual Color & Lighting Science (`color` — [SKILL.md](../warna/SKILL.md)):** Delegate deep OKLCH/OKLab palette math, Display P3 gamut mapping, atmospheric gradients/shadows, and Okabe-Ito/Viridis data-viz color scales; keep brand tokens 100% synchronized.
+- **Product UX Research & Interactive UI (`ui-ux` — [SKILL.md](../ui%20ux/SKILL.md)):** Pair brand/art direction and DTCG tokens with UX research protocols, usability testing, interactive state machines (`hover/focus/loading/empty/error/offline`), WCAG 2.2 keyboard/screen-reader semantics, and developer handoff.
+- **9:16 Commercials & Cinematic Motion (`promo-editor` — [SKILL.md](../Editor%20promosi/SKILL.md) & `film-editor` — [SKILL.md](../Film/SKILL.md)):** Supply brand style guides, kinetic typography rules, logo safe-zone rules, and campaign art direction for vertical social ads and trailers.
+- **Deterministic Canvas/HTML Motion Export (`video-export` — [SKILL.md](../engine%20export/SKILL.md)):** Ensure animated HTML/CSS/SVG/Canvas brand graphics preload custom fonts (`await document.fonts.ready`) and render deterministically from virtual time `t`.
+- **Software Implementation Audit (`code-audit` — [SKILL.md](../Audit/SKILL.md)):** Hand off implemented design-system components for accessibility, security, and Core Web Vitals release verification.
+- **Persistent Brand Memory (`memory` — [SKILL.md](../Memory/SKILL.md)):** Persist user-approved brand palettes, font families, and layout preferences in `/areas/<project>.md` or `/preferences.md`.
 
 ## 7. Final Checklist
 

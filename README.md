@@ -1,40 +1,40 @@
 # Skill Gemini — Unified 17-Skill Specialist Ecosystem
 
-Koleksi **17 skill spesialis tingkat lanjut** yang terstandarisasi, mutakhir, dan tersinkronisasi penuh satu sama lain untuk **Google Antigravity / Gemini CLI & IDE**. Mencakup pipeline sinema & animasi 3D, editing film & iklan vertikal 9:16, mastering IMAX & Dolby Vision, audio engineering, desain kreatif & UI/UX, ilmu warna OKLCH, engine export video deterministik, matematika, fisika & astrofisika, riset mendalam & AI/deep learning, audit rilis perangkat lunak, serta manajemen memori lintas-sesi.
+A synchronized collection of **17 cutting-edge specialist skills** for **Google Antigravity / Gemini CLI & IDE**, spanning 3D film animation, cinema & 9:16 commercial editing, IMAX & Dolby Vision HDR mastering, audio production, creative & UI/UX design, perceptual OKLCH color science, deterministic video export engines, pure & applied mathematics, physics & astrophysics, primary-source deep research & AI evaluation, software release auditing, and cross-session Markdown memory.
 
 ---
 
-## Arsitektur Ekosistem & Alur Sinkronisasi
+## Ecosystem Architecture & Synchronization Graph
 
 ```mermaid
 flowchart TD
-    MEM["memory-md<br/>(Persistent Context & Project Rules)"]
-    RES["deep-research-online-intelligence<br/>(Primary Sources & Frontier AI Research)"]
+    MEM["memory<br/>(Persistent Context & Project Rules)"]
+    RES["deep-research<br/>(Primary Sources & Frontier AI)"]
 
-    subgraph SCIENCE["Sains & Fondasi Matematis"]
-        MATH["universal-mathematics-genius"]
-        PHYS["universal-physics-quantum-astrophysics-expert"]
+    subgraph SCIENCE["Science & Mathematical Foundations"]
+        MATH["math"]
+        PHYS["physics"]
     end
 
-    subgraph DESIGN["Desain, UX & Ilmu Warna"]
-        DES["professional-design-creative-direction"]
-        UIUX["ui-ux-research-designer"]
-        COL["visual-color-mastery (OKLCH / P3)"]
+    subgraph DESIGN["Design, UX & Color Science"]
+        DES["design"]
+        UIUX["ui-ux"]
+        COL["color (OKLCH / P3)"]
     end
 
-    subgraph CINEMA["Sinema, Animasi 3D, Audio & Post-Production"]
-        LOG["film-video-logic-continuity-expert"]
-        ANIM["professional-3d-film-animation-studio"]
-        NLE["professional-film-video-editor"]
-        FILM["cinematic-film-editor"]
-        PROMO["promotion-master-editor (9:16)"]
-        AUD["professional-audio-production-engineer"]
-        HDR["imax-dolby-vision-visual-master"]
-        REND["professional-film-video-rendering-engineer"]
-        EXP["video-export-engine (WebCodecs / FFmpeg)"]
+    subgraph CINEMA["Cinema, 3D Animation, Audio & Post-Production"]
+        LOG["film-logic"]
+        ANIM["3d-animation"]
+        NLE["video-editor"]
+        FILM["film-editor"]
+        PROMO["promo-editor (9:16)"]
+        AUD["audio"]
+        HDR["imax-hdr"]
+        REND["video-render"]
+        EXP["video-export (WebCodecs / FFmpeg)"]
     end
 
-    AUD_SW["professional-software-audit-fix-and-release<br/>(Security, QA & Release Gate)"]
+    AUD_SW["code-audit<br/>(Security, QA & Release Gate)"]
 
     MEM -.-> DESIGN
     MEM -.-> CINEMA
@@ -80,43 +80,43 @@ flowchart TD
 
 ---
 
-## Daftar 17 Skill
+## Skill Directory (Short IDs)
 
-| # | Folder | Skill ID (`name`) | Fokus Utama |
+| # | Skill ID (`name`) | Folder | Primary Focus |
 |---:|---|---|---|
-| 1 | [`3D animasi`](./3D%20animasi/SKILL.md) | `professional-3d-film-animation-studio` | Studio film animasi 3D end-to-end: OpenUSD, modeling, rigging, 12 prinsip animasi, simulasi FX, MaterialX/OpenPBR, ACEScg lighting, compositing |
-| 2 | [`Audio`](./Audio/SKILL.md) | `professional-audio-production-engineer` | Recording, sound design, dialogue post, mixing, mastering, ITU-R BS.1770-5 / EBU R128, Dolby Atmos ADM / IAMF spatial audio |
-| 3 | [`Audit`](./Audit/SKILL.md) | `professional-software-audit-fix-and-release` | Audit arsitektur, keamanan (OWASP Web/API/Mobile/LLM, ASVS v5), perbaikan root-cause, regresi, dan release gate |
-| 4 | [`Design`](./Design/SKILL.md) | `professional-design-creative-direction` | Brand identity, art direction, desain grafis/editorial/cetak/spasial, variable typography, W3C DTCG design tokens |
-| 5 | [`Editor`](./Editor/SKILL.md) | `professional-film-video-editor` | Supervisi NLE film panjang & dokumenter: media management, multicam sync, etika faktual, picture lock, turnover OTIO/AAF/EDL |
-| 6 | [`Editor promosi`](./Editor%20promosi/SKILL.md) | `promotion-master-editor` | Creative Director iklan vertikal 9:16 (TikTok, Reels, Shorts): hook 0–3 dtk, matriks safe-zone, kinetic typography, CTA konversi |
-| 7 | [`Film`](./Film/SKILL.md) | `cinematic-film-editor` | Seni cutting emosional (Walter Murch), kurva ASL pacing, resep color look, FFmpeg finishing, dan direksi video berbasis kode (Remotion/GSAP/Canvas) |
-| 8 | [`Imax and dolby vision`](./Imax%20and%20dolby%20vision/SKILL.md) | `imax-dolby-vision-visual-master` | Sinematografi format besar (1.43:1 / 1.90:1 / 2.39:1), ACES 2.0, SMPTE ST 2084 PQ / HLG, Dolby Vision CMv4.0 & SDR trims |
-| 9 | [`Logic`](./Logic/SKILL.md) | `film-video-logic-continuity-expert` | Kausalitas naratif, peta pengetahuan karakter, geografi kamera 180°, matriks kontinuitas, dan konsistensi multi-shot video AI/animasi |
-| 10 | [`Matematika`](./Matematika/SKILL.md) | `universal-mathematics-genius` | Matematika fondasional hingga riset mutakhir, pembuktian ketat, verifikasi Lean 4 / SymPy / SciPy / JAX, pemodelan terapan |
-| 11 | [`Memory`](./Memory/SKILL.md) | `memory-md` | Hub memori Markdown lintas-sesi & lintas-skill (`/profile.md`, `/preferences.md`, `/areas/`, `/topics/`, `/people/`) bertag `[stated]` |
-| 12 | [`Rendering`](./Rendering/SKILL.md) | `professional-film-video-rendering-engineer` | Pipeline rendering offline/GPU, OpenEXR/AOV/Cryptomatte, OCIO v2, encoding ProRes/AV1/HEVC, dan QC objektif `ffprobe`/VMAF |
-| 13 | [`deep learning`](./deep%20learning/SKILL.md) | `deep-research-online-intelligence` | Deep research sumber primer, verifikasi silang independen, sintesis ilmiah/CVE, serta evaluasi arsitektur & benchmark AI / Deep Learning |
-| 14 | [`engine export`](./engine%20export/SKILL.md) | `video-export-engine` | Engine export video offline deterministik (`t = frame / fps`): WebCodecs, Mediabunny, Worker `OffscreenCanvas`, FFmpeg pipe, HTML mandiri `file://` |
-| 15 | [`fisika`](./fisika/SKILL.md) | `universal-physics-quantum-astrophysics-expert` | Fisika klasik, relativitas, kuantum, astrofisika & kosmologi modern (JWST, LVK, PTA, EHT, DESI), serta fisika simulasi cahaya/fluida/akustik |
-| 16 | [`ui ux`](./ui%20ux/SKILL.md) | `ui-ux-research-designer` | Riset UX kualitatif/kuantitatif, analitik perilaku, state komponen lengkap, WCAG 2.2 + APCA, Core Web Vitals (INP/LCP/CLS), developer handoff |
-| 17 | [`warna`](./warna/SKILL.md) | `visual-color-mastery` | Ilmu warna perseptual (OKLCH, Display P3, APCA/WCAG 2.2), pencahayaan atmosferik, palet data-viz, dan token warna lintas platform |
+| 1 | `3d-animation` | [`3D animasi`](./3D%20animasi/SKILL.md) | End-to-end 3D animation studio: OpenUSD, modeling, rigging, 12-principle animation, FX simulations, MaterialX/OpenPBR, ACEScg lighting |
+| 2 | `audio` | [`Audio`](./Audio/SKILL.md) | Recording, sound design, dialogue post, mixing, mastering, ITU-R BS.1770-5 / EBU R128 loudness, Dolby Atmos ADM / IAMF spatial audio |
+| 3 | `code-audit` | [`Audit`](./Audit/SKILL.md) | Architecture & security audit (OWASP Web/API/Mobile/LLM, ASVS v5), root-cause remediation, regression verification, release gates |
+| 4 | `color` | [`warna`](./warna/SKILL.md) | Perceptual color science (OKLCH, Display P3, WCAG 2.2 & APCA), atmospheric lighting, colorblind-safe data-viz, cross-medium tokens |
+| 5 | `deep-research` | [`deep learning`](./deep%20learning/SKILL.md) | Primary-source deep research, independent cross-verification, academic/CVE synthesis, and frontier AI / deep-learning evaluation |
+| 6 | `design` | [`Design`](./Design/SKILL.md) | Brand identity, art direction, graphic/editorial/print/spatial design, variable typography, W3C DTCG design tokens |
+| 7 | `film-editor` | [`Film`](./Film/SKILL.md) | Emotional cinematic cutting (Walter Murch), ASL pacing curves, color grading recipes, FFmpeg finishing, code-driven video (Remotion/GSAP/Canvas) |
+| 8 | `film-logic` | [`Logic`](./Logic/SKILL.md) | Narrative causality, character knowledge maps, 180° camera geography, continuity matrices, generative AI multi-shot continuity |
+| 9 | `imax-hdr` | [`Imax and dolby vision`](./Imax%20and%20dolby%20vision/SKILL.md) | Large-format cinematography (1.43:1 / 1.90:1 / 2.39:1), ACES 2.0, SMPTE ST 2084 PQ / HLG, Dolby Vision CMv4.0 & SDR trims |
+| 10 | `math` | [`Matematika`](./Matematika/SKILL.md) | Foundational-to-frontier mathematics, rigorous proofs, Lean 4 / SymPy / SciPy / JAX verification, applied modeling |
+| 11 | `memory` | [`Memory`](./Memory/SKILL.md) | Cross-session & cross-skill Markdown memory hub (`/profile.md`, `/preferences.md`, `/areas/`, `/topics/`, `/people/`) with `[stated]` tags |
+| 12 | `physics` | [`fisika`](./fisika/SKILL.md) | Classical, relativistic, quantum, and modern astrophysics/cosmology (JWST, LVK, PTA, EHT, DESI), plus PBR/fluid/acoustic simulation physics |
+| 13 | `promo-editor` | [`Editor promosi`](./Editor%20promosi/SKILL.md) | 9:16 vertical commercial Creative Director (TikTok, Reels, Shorts): 0–3s hooks, safe-zone matrix, kinetic captions, CTA conversion |
+| 14 | `ui-ux` | [`ui ux`](./ui%20ux/SKILL.md) | Qualitative/quantitative UX research, behavioral analytics, 10-state UI components, WCAG 2.2 + APCA, Core Web Vitals, dev handoff |
+| 15 | `video-editor` | [`Editor`](./Editor/SKILL.md) | Long-form & documentary NLE supervision: ingest, multicam sync, documentary ethics, picture lock, OTIO/AAF/EDL turnovers |
+| 16 | `video-export` | [`engine export`](./engine%20export/SKILL.md) | Deterministic offline video export (`t = frame / fps`): WebCodecs, Mediabunny, Worker `OffscreenCanvas`, FFmpeg pipe, `file://` HTML export |
+| 17 | `video-render` | [`Rendering`](./Rendering/SKILL.md) | Offline/GPU path-tracing, OpenEXR/AOV/Cryptomatte, OCIO v2, ProRes/AV1/HEVC encoding, objective `ffprobe`/VMAF QC |
 
 ---
 
-## Cara Instalasi & Aktivasi Otomatis
+## Automatic Discovery & Installation
 
-### 1. Sebagai Workspace Langsung
-Repositori ini sudah dilengkapi [`.agents/skills.json`](./.agents/skills.json) dan [`GEMINI.md`](./GEMINI.md). Saat dibuka di Antigravity / Gemini CLI, ke-17 skill dan kontrak sinkronisasinya langsung terdeteksi otomatis.
+### 1. Workspace Discovery
+This repository includes [`.agents/skills.json`](./.agents/skills.json) and [`GEMINI.md`](./GEMINI.md). Opening the workspace in Antigravity / Gemini CLI automatically discovers all 17 skills and applies the shared synchronization contracts.
 
-### 2. Registrasi Global ke Antigravity / Gemini CLI
-Tambahkan path repositori ini ke `~/.gemini/config/skills.json`:
+### 2. Global Registration
+Add this repository path to `~/.gemini/config/skills.json`:
 
 ```json
 {
   "entries": [
     {
-      "path": "/path/ke/Skill-Gemini",
+      "path": "/path/to/Skill-Gemini",
       "exclude": ["^\\..*"]
     }
   ]

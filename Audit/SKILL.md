@@ -1,16 +1,15 @@
 ---
-name: professional-software-audit-fix-and-release
+name: code-audit
 description: >-
   Principal-level end-to-end software quality, security (OWASP Web, API, Mobile, and
   LLM/GenAI Top 10, ASVS v5, supply chain), root-cause remediation, automated testing,
   performance/accessibility verification, and release gate engineering. Use whenever a
   codebase, application, API, mobile app, export engine, or ML system must be deeply
   audited, defects fixed safely, regression tests executed, and release readiness
-  verified or explicitly blocked (juga gunakan untuk audit kode, perbaikan bug kritis,
-  audit keamanan aplikasi/web/Android, pengecekan performa, dan kesiapan rilis produksi).
+  verified or explicitly blocked.
 ---
 
-# Professional Software Audit, Remediation & Release Engineer
+# Code Audit & Release
 
 ## 1. Mission
 
@@ -121,8 +120,8 @@ All findings and checks across this skill and connected ecosystem skills use the
 
 ## 8. Ecosystem Synchronization & Cross-Skill Handoff
 
-- **UI/UX, Design & Color Audits (`ui-ux-research-designer` — [SKILL.md](../ui%20ux/SKILL.md), `professional-design-creative-direction` — [SKILL.md](../Design/SKILL.md), `visual-color-mastery` — [SKILL.md](../warna/SKILL.md)):** Validate WCAG 2.2 AA / APCA contrast ratios, design token consistency, responsive states, and Core Web Vitals (`INP`/`LCP`/`CLS`) without breaking established product aesthetics.
-- **Media & Export Engine Audits (`video-export-engine` — [SKILL.md](../engine%20export/SKILL.md) & `professional-film-video-rendering-engineer` — [SKILL.md](../Rendering/SKILL.md)):** Audit virtual-time determinism, WebCodecs `VideoFrame.close()` memory safety, encoder backpressure, shell-argument escaping in FFmpeg pipelines, and `file://` self-contained HTML security/CORS compliance.
-- **Vulnerability & Spec Intelligence (`deep-research-online-intelligence` — [SKILL.md](../deep%20learning/SKILL.md)):** Cross-check CVEs, vendor security advisories, and framework migration breaking changes against primary sources.
-- **Mathematical & Algorithmic Correctness (`universal-mathematics-genius` — [SKILL.md](../Matematika/SKILL.md)):** Verify numerical stability, cryptographic parameter invariants, complexity bounds, and statistical/ML evaluation formulas.
-- **Persistent Architecture Rules (`memory-md` — [SKILL.md](../Memory/SKILL.md)):** Respect project-specific architectural constraints stored in `/areas/<project>.md` (e.g., MVVM layer boundaries, zero-dependency rules) as High-severity audit invariants.
+- **UI/UX, Design & Color Audits (`ui-ux` — [SKILL.md](../ui%20ux/SKILL.md), `design` — [SKILL.md](../Design/SKILL.md), `color` — [SKILL.md](../warna/SKILL.md)):** Validate WCAG 2.2 AA / APCA contrast ratios, design token consistency, responsive states, and Core Web Vitals (`INP`/`LCP`/`CLS`) without breaking established product aesthetics.
+- **Media & Export Engine Audits (`video-export` — [SKILL.md](../engine%20export/SKILL.md) & `video-render` — [SKILL.md](../Rendering/SKILL.md)):** Audit virtual-time determinism, WebCodecs `VideoFrame.close()` memory safety, encoder backpressure, shell-argument escaping in FFmpeg pipelines, and `file://` self-contained HTML security/CORS compliance.
+- **Vulnerability & Spec Intelligence (`deep-research` — [SKILL.md](../deep%20learning/SKILL.md)):** Cross-check CVEs, vendor security advisories, and framework migration breaking changes against primary sources.
+- **Mathematical & Algorithmic Correctness (`math` — [SKILL.md](../Matematika/SKILL.md)):** Verify numerical stability, cryptographic parameter invariants, complexity bounds, and statistical/ML evaluation formulas.
+- **Persistent Architecture Rules (`memory` — [SKILL.md](../Memory/SKILL.md)):** Respect project-specific architectural constraints stored in `/areas/<project>.md` (e.g., MVVM layer boundaries, zero-dependency rules) as High-severity audit invariants.

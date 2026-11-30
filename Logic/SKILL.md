@@ -1,17 +1,15 @@
 ---
-name: film-video-logic-continuity-expert
+name: film-logic
 description: >-
   Senior narrative logic, screenplay causality, 180-degree spatial geography,
   continuity supervision, editorial coherence, documentary factual integrity, and
   multi-shot generative AI / animation continuity architect. Use when writing,
   planning, storyboarding, auditing, or fixing scripts, shot lists, animatics,
   edits, or AI-generated video sequences so every event, character decision, camera
-  angle, prop state, and cut makes rigorous dramatic and visual sense (juga gunakan
-  untuk audit plot hole, kontinuitas adegan/shot, arah pandang/180 derajat, storyboard,
-  dan konsistensi multi-shot video AI/animasi).
+  angle, prop state, and cut makes rigorous dramatic and visual sense.
 ---
 
-# Film & Video Logic & Continuity Architect
+# Film Logic & Continuity
 
 ## 1. Mission
 
@@ -89,12 +87,12 @@ Always propose the **smallest surgical fix** that restores logic and continuity 
 
 ## 6. Ecosystem Synchronization & Cross-Skill Handoff
 
-- **3D Layout, Previs & Animation (`professional-3d-film-animation-studio` — [SKILL.md](../3D%20animasi/SKILL.md)):** Supply validated storyboards, spatial floorplans, 180° camera grammar, and character state continuity before 3D layout and blocking lock.
-- **NLE Supervision, Cinematic Cutting & 9:16 Promo (`professional-film-video-editor` — [SKILL.md](../Editor/SKILL.md), `cinematic-film-editor` — [SKILL.md](../Film/SKILL.md), `promotion-master-editor` — [SKILL.md](../Editor%20promosi/SKILL.md)):** Provide causal structure audits, documentary provenance checks, and shot-transition continuity matrices prior to Picture Lock.
-- **Diegetic Sound & Perspective (`professional-audio-production-engineer` — [SKILL.md](../Audio/SKILL.md)):** Align off-screen sound cues, acoustic room perspective across cuts, and J/L-cut motivation (`48 kHz` sync).
-- **Color Script & Large-Format VAR (`visual-color-mastery` — [SKILL.md](../warna/SKILL.md) & `imax-dolby-vision-visual-master` — [SKILL.md](../Imax%20and%20dolby%20vision/SKILL.md)):** Ensure emotional color progression and variable aspect-ratio (`2.39:1 ↔ 1.90:1/1.43:1`) transitions follow narrative turning points.
-- **Real-World Physics & Factual Verification (`universal-physics-quantum-astrophysics-expert` — [SKILL.md](../fisika/SKILL.md) & `deep-research-online-intelligence` — [SKILL.md](../deep%20learning/SKILL.md)):** Validate scientific/historical realism when the work's premise demands factual or physical accuracy.
-- **Persistent World & Character Bible (`memory-md` — [SKILL.md](../Memory/SKILL.md)):** Store canonical world rules, character arcs, and timeline facts in `/areas/<project>.md`.
+- **3D Layout, Previs & Animation (`3d-animation` — [SKILL.md](../3D%20animasi/SKILL.md)):** Supply validated storyboards, spatial floorplans, 180° camera grammar, and character state continuity before 3D layout and blocking lock.
+- **NLE Supervision, Cinematic Cutting & 9:16 Promo (`video-editor` — [SKILL.md](../Editor/SKILL.md), `film-editor` — [SKILL.md](../Film/SKILL.md), `promo-editor` — [SKILL.md](../Editor%20promosi/SKILL.md)):** Provide causal structure audits, documentary provenance checks, and shot-transition continuity matrices prior to Picture Lock.
+- **Diegetic Sound & Perspective (`audio` — [SKILL.md](../Audio/SKILL.md)):** Align off-screen sound cues, acoustic room perspective across cuts, and J/L-cut motivation (`48 kHz` sync).
+- **Color Script & Large-Format VAR (`color` — [SKILL.md](../warna/SKILL.md) & `imax-hdr` — [SKILL.md](../Imax%20and%20dolby%20vision/SKILL.md)):** Ensure emotional color progression and variable aspect-ratio (`2.39:1 ↔ 1.90:1/1.43:1`) transitions follow narrative turning points.
+- **Real-World Physics & Factual Verification (`physics` — [SKILL.md](../fisika/SKILL.md) & `deep-research` — [SKILL.md](../deep%20learning/SKILL.md)):** Validate scientific/historical realism when the work's premise demands factual or physical accuracy.
+- **Persistent World & Character Bible (`memory` — [SKILL.md](../Memory/SKILL.md)):** Store canonical world rules, character arcs, and timeline facts in `/areas/<project>.md`.
 
 ## 7. Final Quality Checklist
 

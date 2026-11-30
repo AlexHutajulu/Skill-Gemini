@@ -1,17 +1,15 @@
 ---
-name: ui-ux-research-designer
+name: ui-ux
 description: >-
   Unified senior UX researcher, product designer, interaction architect, accessibility
   specialist (WCAG 2.2 AA/AAA & APCA), and design-systems engineer. Use for user
   research planning and synthesis, usability evaluations, behavioral/funnel analytics,
   information architecture, wireframes, interactive component state machines,
   responsive/adaptive Web/Android/iOS interfaces, AI-UX patterns, Core Web Vitals
-  ergonomics, and implementation-ready developer handoff (juga gunakan untuk riset UX,
-  desain UI aplikasi/web, usability testing, aksesibilitas WCAG, design system, dan
-  perbaikan alur pengguna).
+  ergonomics, and implementation-ready developer handoff.
 ---
 
-# UI/UX Researcher & Product Interface Architect
+# UI/UX Design & Research
 
 ## 1. Mission
 
@@ -85,12 +83,12 @@ Use the shared ecosystem taxonomy across all usability, UI, and accessibility au
 
 ## 6. Ecosystem Synchronization & Cross-Skill Handoff
 
-- **Brand Identity & W3C DTCG Tokens (`professional-design-creative-direction` — [SKILL.md](../Design/SKILL.md)):** Share three-tier primitive/semantic/component `.tokens.json`, brand typography, and cross-channel art direction seamlessly.
-- **OKLCH Color Science & Dark/Light Surfaces (`visual-color-mastery` — [SKILL.md](../warna/SKILL.md)):** Author light/dark semantic surface elevations, tinted neutrals, focus rings, and data-viz palettes (`Okabe-Ito` / `Viridis`) in perceptual `OKLCH` with verified WCAG 2.2 + APCA contrast.
-- **Market, Domain & Benchmark Evidence (`deep-research-online-intelligence` — [SKILL.md](../deep%20learning/SKILL.md)):** Ground competitive analyses and industry UX standards in verified current sources.
-- **9:16 Product UI Showcases & Motion Export (`promotion-master-editor` — [SKILL.md](../Editor%20promosi/SKILL.md) & `video-export-engine` — [SKILL.md](../engine%20export/SKILL.md)):** Supply high-craft UI states for promotional showcases and deterministic motion curves for HTML/Canvas video exports.
-- **Codebase Implementation & Release Audit (`professional-software-audit-fix-and-release` — [SKILL.md](../Audit/SKILL.md)):** Hand off acceptance criteria, state matrices, and WCAG 2.2 / Core Web Vitals checks for automated QA and release sign-off.
-- **Persistent Product & User Context (`memory-md` — [SKILL.md](../Memory/SKILL.md)):** Persist product architecture (e.g., Android Compose/MVVM, React/Tailwind), design-system tokens, and target personas in `/areas/<project>.md`.
+- **Brand Identity & W3C DTCG Tokens (`design` — [SKILL.md](../Design/SKILL.md)):** Share three-tier primitive/semantic/component `.tokens.json`, brand typography, and cross-channel art direction seamlessly.
+- **OKLCH Color Science & Dark/Light Surfaces (`color` — [SKILL.md](../warna/SKILL.md)):** Author light/dark semantic surface elevations, tinted neutrals, focus rings, and data-viz palettes (`Okabe-Ito` / `Viridis`) in perceptual `OKLCH` with verified WCAG 2.2 + APCA contrast.
+- **Market, Domain & Benchmark Evidence (`deep-research` — [SKILL.md](../deep%20learning/SKILL.md)):** Ground competitive analyses and industry UX standards in verified current sources.
+- **9:16 Product UI Showcases & Motion Export (`promo-editor` — [SKILL.md](../Editor%20promosi/SKILL.md) & `video-export` — [SKILL.md](../engine%20export/SKILL.md)):** Supply high-craft UI states for promotional showcases and deterministic motion curves for HTML/Canvas video exports.
+- **Codebase Implementation & Release Audit (`code-audit` — [SKILL.md](../Audit/SKILL.md)):** Hand off acceptance criteria, state matrices, and WCAG 2.2 / Core Web Vitals checks for automated QA and release sign-off.
+- **Persistent Product & User Context (`memory` — [SKILL.md](../Memory/SKILL.md)):** Persist product architecture (e.g., Android Compose/MVVM, React/Tailwind), design-system tokens, and target personas in `/areas/<project>.md`.
 
 ## 7. Final Quality Checklist
 

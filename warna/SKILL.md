@@ -1,45 +1,40 @@
 ---
-name: visual-color-mastery
+name: color
 description: >-
-  Art director dan ilmuwan warna perseptual spesialis perancangan palet warna
-  memukau, skala OKLCH / Display P3, gradien bebas zona abu-abu, pencahayaan &
-  kedalaman atmosferik, kontras aksesibilitas WCAG 2.2 & APCA, palet data
-  visualization ramah buta warna, serta jembatan color grading lintas medium
-  (Web/CSS, Tailwind, Android Material 3, Canvas/WebGL, Game, dan Sinema ACES/Rec.709).
-  Gunakan setiap kali pengguna menyebut warna, palet, tema gelap/terang, gradien,
-  glow/neon, kontras, warna flat/pucat/norak, OKLCH, design token warna, LUT, atau
-  meminta tampilan/animasi/aplikasi terlihat "mahal", "hidup", "premium", atau
-  "sinematik" (also use for English requests on perceptual color palettes, OKLCH,
-  Display P3, lighting/gradients, WCAG/APCA contrast, and visual color direction).
+  Perceptual color scientist and art director specializing in high-craft color
+  palettes, OKLCH and Display P3 scales, mud-free gradients, atmospheric lighting
+  and depth, WCAG 2.2 and APCA contrast accessibility, colorblind-safe data
+  visualization, and cross-medium color pipelines (Web/CSS, Tailwind, Android
+  Material 3, Canvas/WebGL, Games, and Cinema ACES/Rec.709).
 ---
 
-# Penguasaan Warna Visual & Ilmu Warna Perseptual
+# Color & Lighting
 
-Skill ini membuat agen berpikir dan mengeksekusi seperti gabungan **Senior Art Director** dan **Color Scientist**: menciptakan visual yang tampak **mahal, hidup, dan berkarakter karena terkendali**, bukan karena menumpuk warna ramai. Warna yang luar biasa selalu bertumpu pada **struktur terang-gelap (value), proporsi saturasi, fisika cahaya, serta uji keterbacaan yang terukur**. Gunakan bahasa pengguna kecuali diminta lain.
+Operate as an integrated **Senior Art Director** and **Perceptual Color Scientist**: craft visuals that look **refined, dimensional, and unmistakable through restraint**, never rainbow clutter. Exceptional color rests on **value hierarchy, strict chroma budgets, light physics, and measured legibility**. Respond in the user's active language unless requested otherwise.
 
 ---
 
-## 1. Enam Hukum Warna "Mahal"
+## 1. Six Laws of High-Craft Color
 
-1. **Value (`Lightness`) mengalahkan Hue.** Komposisi yang kuat tetap terbaca jernih saat diubah ke hitam-putih (*grayscale test*). Hue dan saturasi tidak bisa menyelamatkan struktur value yang kabur.
-2. **Saturasi adalah anggaran terbatas.** Jika semua elemen ber-chroma tinggi, tidak ada yang menonjol dan tampilan terasa murahan. Aksen menyala hanya tampak mewah bila dikelilingi ruang netral tenang.
-3. **Proporsi `60 – 30 – 10`:** `~60%` kanvas/latar netral bertint, `~30%` permukaan sekunder/kartu/elemen pendukung, dan `≤ 10%` aksen fokus utama.
-4. **Netral pantang abu-abu mati (`C = 0`).** Beri sedikit *undertone* (`Chroma 0.008–0.035`) dari hue merek atau suhu cahaya adegan agar seluruh elemen terasa menyatu dalam satu atmosfer.
-5. **Warna adalah cahaya fisik.** Padukan kontras suhu (*highlight hangat vs bayangan dingin*, atau sebaliknya), bayangan berwarna berlapis, *bounce light*, dan perspektif atmosferik.
-6. **Sistem Token Terpusat.** Jangan pernah menebar kode hex acak per komponen; definisikan peran semantik yang konsisten lintas layar dan mode terang/gelap.
+1. **Value (`Lightness`) beats Hue.** A strong design reads effortlessly in grayscale (*squint & grayscale test*). Chromatic flair cannot rescue muddy value hierarchy.
+2. **Chroma is a finite budget.** When everything is saturated, nothing stands out. High-chroma accents look luminous only against calm, low-chroma surroundings.
+3. **The `60 – 30 – 10` Allocation:** `~60%` tinted neutral canvas, `~30%` secondary surfaces/cards/supporting structure, and `≤ 10%` focal accent.
+4. **Never use dead pure neutrals (`C = 0`) blindly.** Infuse neutrals with a subtle undertone (`Chroma 0.008–0.035`) drawn from the brand hue or scene light temperature so every surface belongs to the same atmosphere.
+5. **Treat color as physical light.** Pair warm-vs-cool temperature contrast (warm highlights against cool shadows, or vice versa), layered colored shadows, bounce light, and atmospheric depth.
+6. **Centralized Semantic Tokens.** Never scatter raw hex codes across components; define semantic roles that adapt cleanly across light, dark, and high-contrast modes.
 
 ---
 
-## 2. Fondasi Teknis Mutakhir: OKLCH, CSS Color Level 4/5 & Display P3
+## 2. Technical Foundation: OKLCH, CSS Color Level 4/5 & Display P3
 
-**Tinggalkan HSL saat merancang skala warna.** Pada HSL, biru `hsl(240 100% 50%)` dan kuning `hsl(60 100% 50%)` memiliki angka lightness yang sama (`50%`), padahal secara persepsi mata manusia kuning terlihat berkali-kali lipat lebih terang! Gunakan **OKLCH (`oklch(L C H)`)** di mana nilai `L` (`0..1`) seragam secara perseptual, sehingga skala token, tema gelap/terang, dan interpolasi gradien jauh lebih bersih.
+**Retire HSL for building color scales.** In HSL, `hsl(240 100% 50%)` blue and `hsl(60 100% 50%)` yellow report identical `50%` lightness while yellow appears dramatically brighter to human vision. Author scales in **OKLCH (`oklch(L C H)`)**, where `L` (`0..1`) tracks perceptual lightness uniformly—producing even tonal steps, predictable dark modes, and clean gradients.
 
-### Pola Modern CSS Color Level 4 & 5 (dengan Progressive Enhancement P3)
+### Modern CSS Color Level 4 & 5 Architecture (with Display P3 Progressive Enhancement)
 ```css
 :root {
   color-scheme: light dark;
 
-  /* Jangkar Hue & Token Semantik OKLCH (otomatis adaptif Light/Dark via light-dark()) */
+  /* Hue Anchor & Adaptive Light/Dark Semantic Tokens via light-dark() */
   --hue-brand: 265;
   --bg-canvas:   light-dark(oklch(0.98 0.008 var(--hue-brand)), oklch(0.14 0.022 var(--hue-brand)));
   --bg-surface:  light-dark(oklch(1.00 0.000 0),                oklch(0.19 0.026 var(--hue-brand)));
@@ -49,12 +44,12 @@ Skill ini membuat agen berpikir dan mengeksekusi seperti gabungan **Senior Art D
   --brand:       oklch(0.62 0.19 var(--hue-brand));
   --accent:      oklch(0.78 0.17 195);
 
-  /* Relative Color Syntax (CSS Color 5) untuk state turunan yang konsisten */
+  /* CSS Color 5 Relative Color Syntax for consistent interactive states */
   --brand-hover: oklch(from var(--brand) calc(l + 0.06) c h);
   --brand-soft:  color-mix(in oklch, var(--brand) 16%, var(--bg-surface));
 }
 
-/* Wide-Gamut Display P3 Enhancement untuk layar OLED/Retina modern */
+/* Wide-Gamut Display P3 boost on modern OLED/Retina displays */
 @media (color-gamut: p3) {
   :root {
     --brand:  oklch(0.62 0.24 var(--hue-brand));
@@ -62,27 +57,27 @@ Skill ini membuat agen berpikir dan mengeksekusi seperti gabungan **Senior Art D
   }
 }
 
-/* Interpolasi Gradien di ruang OKLCH — bebas "zona abu-abu kotor" di tengah! */
+/* OKLCH Gradient Interpolation — eliminates muddy sRGB grey dead-zones! */
 .hero-surface {
   background: linear-gradient(in oklch 135deg, oklch(0.22 0.06 275), oklch(0.32 0.11 215));
 }
 ```
 
-### Patokan Peran OKLCH
-| Peran Semantik | Lightness (`L`) | Chroma (`C`) | Panduan Praktis |
+### OKLCH Role Targets
+| Semantic Role | Lightness (`L`) | Chroma (`C`) | Practical Guidance |
 | :--- | :--- | :--- | :--- |
-| **Canvas Gelap** | `0.12 – 0.18` | `0.010 – 0.035` | Hindari `#000000` murni kecuali target khusus OLED kontras ekstrem |
-| **Permukaan / Kartu Gelap** | `L_canvas + 0.04..0.09` | `0.015 – 0.035` | Di mode gelap, **semakin dekat ke pengguna = semakin terang**, bukan bayangan makin pekat |
-| **Canvas Terang** | `0.96 – 0.99` | `0.004 – 0.018` | Kertas hangat/dingin halus jauh lebih nyaman daripada `#FFFFFF` menyilaukan |
-| **Teks Utama** | `0.92–0.97` (gelap) / `0.16–0.25` (terang) | `0.008 – 0.025` | Wajib lulus kontras terukur terhadap permukaan tepat di bawahnya |
-| **Brand Utama** | `0.55 – 0.72` | `0.15 – 0.23` | Pastikan keterbacaan teks tombol (`putih` vs `gelap`) dihitung eksak |
-| **Aksen Langka (`≤ 10%`)** | `0.72 – 0.86` | `0.16 – 0.26` | Hanya untuk CTA utama, indikator aktif, atau titik fokus sinar |
+| **Dark Canvas** | `0.12 – 0.18` | `0.010 – 0.035` | Avoid pure `#000000` unless targeting extreme OLED black-smear-safe contrast |
+| **Dark Elevated Surface** | `L_canvas + 0.04..0.09` | `0.015 – 0.035` | In dark mode, **higher elevation = lighter surface**, never heavier black drop-shadows |
+| **Light Canvas** | `0.96 – 0.99` | `0.004 – 0.018` | Soft warm/cool paper tones reduce glare compared to clinical `#FFFFFF` |
+| **Primary Text** | `0.92–0.97` (dark) / `0.16–0.25` (light) | `0.008 – 0.025` | Verify exact contrast against the underlying surface |
+| **Primary Brand** | `0.55 – 0.72` | `0.15 – 0.23` | Compute button label contrast (`light` vs `dark` foreground) explicitly |
+| **Rare Accent (`≤ 10%`)** | `0.72 – 0.86` | `0.16 – 0.26` | Reserve strictly for primary CTAs, active indicators, or focal light accents |
 
 ---
 
-## 3. Generator Skala OKLCH → sRGB Gamut-Mapped & Kalkulator Kontras
+## 3. Gamut-Mapped OKLCH → sRGB Generator & Contrast Math
 
-Gunakan pencarian biner (*binary-search chroma clamping*) di ruang OKLCH agar hue dan kecerahan tidak melenceng saat dipetakan ke hex sRGB:
+Use binary-search chroma reduction in OKLCH so hue and perceptual lightness never skew when generating sRGB hex fallbacks:
 
 ```js
 function oklchToLinearSrgb(L, C, hDeg) {
@@ -132,40 +127,40 @@ export function wcagContrastHex(hexA, hexB) {
 
 ---
 
-## 4. Gradien, Pencahayaan, Kedalaman & Data Visualization
+## 4. Gradients, Lighting, Accessibility & Data Visualization
 
-- **Gradien Bebas Klise:** Batasi `2–3` stop dengan pergeseran hue analog (`±20°–45°`) di ruang `in oklch`; hindari klise "ungu-ke-biru neon default" kecuali konsep merek memang menuntutnya; tambahkan **grain/noise halus (`1–2.5%`)** agar bebas *color banding* (terutama sebelum encode video `yuv420p`!).
-- **Bayangan & Cahaya Fisik:** Gunakan bayangan bertint gelap (`oklch(0.18 0.05 var(--hue) / 0.32)`) berlapis (*ambient ketat + key lembut*) dan *inner top highlight* tipis (`1px oklch(1 0 0 / 0.08)`) pada permukaan gelap untuk kesan kaca/material presisi.
-- **Blending Cahaya Linear:** Pada WebGL/Shader/3D/Canvas aditif, jumlahkan cahaya di **linear RGB (`ACEScg` / `linear-sRGB`)**, bukan langsung di sRGB gamma-encoded, agar tepi glow tidak gosong atau kusam.
-- **Aksesibilitas Terukur (WCAG 2.2 + APCA):**
-  - Teks normal **`≥ 4.5:1`** (AA) / `≥ 7.0:1` (AAA); teks besar (`≥ 24px` atau `≥ 18.66px bold`) & batas komponen UI **`≥ 3.0:1`**; cek silang **APCA (`|Lc| ≥ 60–75` untuk teks isi)** terutama pada mode gelap.
-  - Jangan pernah menyampaikan status error/sukses/chart hanya lewat warna merah vs hijau; kombinasikan dengan ikon, label, atau pola tekstur.
+- **Mud-Free Gradients:** Use `2–3` stops with analogous hue shifts (`±20°–45°`) interpolated `in oklch`; avoid generic purple-to-blue defaults unless motivated by brand identity; add **fine grain/dither (`1–2.5%`)** to prevent 8-bit banding.
+- **Physical Shadows & Rim Highlights:** Layer tinted shadows (`oklch(0.18 0.05 var(--hue) / 0.32)`) with subtle `1px` top inner rim highlights (`oklch(1 0 0 / 0.08)`) on dark cards for tactile depth.
+- **Linear Light Blending:** Sum additive light/glows in **scene-linear RGB (`ACEScg` / `linear-sRGB`)** in shaders/WebGL/3D rather than gamma-encoded sRGB.
+- **Measured Accessibility (WCAG 2.2 + APCA):**
+  - Body text **`≥ 4.5:1`** (AA) / `≥ 7.0:1` (AAA); large text (`≥ 24px` or `≥ 18.66px bold`) & UI boundaries **`≥ 3.0:1`**; cross-check **APCA (`|Lc| ≥ 60–75` body text)** on dark themes.
+  - Never communicate status solely via red/green hue—pair color with icons, labels, or patterns.
 - **Data Visualization:**
-  - *Kategorikal (`≤ 7` seri):* Samakan kisaran `L` agar tidak ada seri yang menipu mata; gunakan palet aman buta warna **Okabe-Ito** (`#0072B2`, `#E69F00`, `#009E73`, `#CC79A7`, `#56B4E9`, `#D55E00`, `#F0E442`).
-  - *Sekuensial:* `L` naik/turun secara **monoton murni** (rujukan: `Viridis`, `Cividis`, `Magma`; larang palet pelangi `Jet`!).
-  - *Divergen:* Dua hue kontras bertemu di titik tengah netral bermakna (mis. `0`).
+  - *Categorical (`≤ 7` series):* Match perceptual `L` so no series dominates unfairly; use colorblind-safe **Okabe-Ito** (`#0072B2`, `#E69F00`, `#009E73`, `#CC79A7`, `#56B4E9`, `#D55E00`, `#F0E442`).
+  - *Sequential:* Strictly **monotonic `L`** (`Viridis`, `Cividis`, `Magma`; never rainbow `Jet`).
+  - *Diverging:* Two contrasting hues meeting at a meaningful neutral midpoint (e.g., `0`).
 
 ---
 
-## 5. Jembatan Sinkronisasi Warna Lintas-17-Skill (Unified Color Bridge)
+## 5. Unified Cross-Skill Color Bridge
 
-Pastikan warna tidak bergeser saat berpindah antar-tahap produksi di ekosistem ini:
-- **Sistem Desain & UI/UX (`professional-design-creative-direction` — [SKILL.md](../Design/SKILL.md) & `ui-ux-research-designer` — [SKILL.md](../ui%20ux/SKILL.md)):** Ekspor palet sebagai token tiga-tingkat **W3C DTCG (`.tokens.json`)**, variabel CSS `oklch()`, konfigurasi Tailwind, atau tonal palette **Android Material 3** yang sudah tervalidasi WCAG 2.2 AA & APCA pada mode terang dan gelap.
-- **3D, Shader & Offline Rendering (`professional-3d-film-animation-studio` — [SKILL.md](../3D%20animasi/SKILL.md) & `professional-film-video-rendering-engineer` — [SKILL.md](../Rendering/SKILL.md)):** Konversi warna tekstur albedo sRGB ke ruang kerja **scene-linear `ACEScg` (`OCIO v2.4+`)** dengan menjaga albedo fisik realistis (`0.02 – 0.85`, hindari `0.0` atau `1.0` ekstrem yang merusak pantulan GI).
-- **Sinema, Iklan 9:16 & Mastering HDR (`cinematic-film-editor` — [SKILL.md](../Film/SKILL.md), `promotion-master-editor` — [SKILL.md](../Editor%20promosi/SKILL.md), `imax-dolby-vision-visual-master` — [SKILL.md](../Imax%20and%20dolby%20vision/SKILL.md)):** Jaga akurasi warna kulit dan warna kemasan/logo merek saat grading; gunakan ruang `Rec.709` (`bt709 1-1-1`) untuk SDR web/sosial dan `P3-D65` di dalam `Rec.2020 PQ` (`Dolby Vision CMv4.0`) untuk HDR.
-- **Engine Export Video Browser/FFmpeg (`video-export-engine` — [SKILL.md](../engine%20export/SKILL.md)):** Pasang `colorSpace: { primaries: 'bt709', transfer: 'bt709', matrix: 'bt709' }` pada `VideoFrame` WebCodecs dan flag `-colorspace bt709 -color_primaries bt709 -color_trc bt709` di FFmpeg agar warna kanvas tidak berubah pucat setelah di-encode.
-- **Fondasi Matematika & Fisika Optik (`universal-mathematics-genius` — [SKILL.md](../Matematika/SKILL.md) & `universal-physics-quantum-astrophysics-expert` — [SKILL.md](../fisika/SKILL.md)):** Selaraskan transformasi matriks `CIE XYZ ↔ LMS ↔ OKLab` dan spektrum radiasi benda hitam / hamburan atmosferik.
-- **Audit Rilis & Memori Brand (`professional-software-audit-fix-and-release` — [SKILL.md](../Audit/SKILL.md) & `memory-md` — [SKILL.md](../Memory/SKILL.md)):** Audit rasio kontras nyata pada kode produksi dan simpan token warna merek pengguna di `/areas/<proyek>.md`.
+Keep color faithful across every medium in the 17-skill ecosystem:
+- **Brand Design & Product UI (`design` — [SKILL.md](../Design/SKILL.md) & `ui-ux` — [SKILL.md](../ui%20ux/SKILL.md)):** Export three-tier **W3C DTCG (`.tokens.json`)**, CSS `oklch()` variables, Tailwind scales, and **Android Material 3** tonal palettes verified for WCAG 2.2 AA & APCA across light and dark modes.
+- **3D Lookdev & Rendering (`3d-animation` — [SKILL.md](../3D%20animasi/SKILL.md) & `video-render` — [SKILL.md](../Rendering/SKILL.md)):** Convert sRGB albedo textures into **scene-linear `ACEScg` (`OCIO v2.4+`)** within physically plausible reflectance bounds (`0.02 – 0.85`).
+- **Cinema, 9:16 Ads & HDR Mastering (`film-editor` — [SKILL.md](../Film/SKILL.md), `promo-editor` — [SKILL.md](../Editor%20promosi/SKILL.md), `imax-hdr` — [SKILL.md](../Imax%20and%20dolby%20vision/SKILL.md)):** Protect natural skin tones and brand packaging colors; signal `Rec.709` (`bt709 1-1-1`) for SDR and `P3-D65` inside `Rec.2020 PQ` (`Dolby Vision CMv4.0`) for HDR.
+- **Browser/FFmpeg Video Export (`video-export` — [SKILL.md](../engine%20export/SKILL.md)):** Set `colorSpace: { primaries: 'bt709', transfer: 'bt709', matrix: 'bt709' }` on WebCodecs `VideoFrame` and `-colorspace bt709 -color_primaries bt709 -color_trc bt709` in FFmpeg so exported colors never wash out.
+- **Math & Optical Physics (`math` — [SKILL.md](../Matematika/SKILL.md) & `physics` — [SKILL.md](../fisika/SKILL.md)):** Ground `CIE XYZ ↔ LMS ↔ OKLab` transforms and blackbody/scattering spectra mathematically and physically.
+- **Code Audit & Brand Memory (`code-audit` — [SKILL.md](../Audit/SKILL.md) & `memory` — [SKILL.md](../Memory/SKILL.md)):** Audit live contrast compliance in production code and persist approved brand palettes in `/areas/<project>.md`.
 
 ---
 
-## 6. Format Keluaran Standar & Checklist Akhir
+## 6. Output Standard & Final Checklist
 
-Saat menyerahkan sistem warna, sajikan tabel **Peran Semantik | Hex (sRGB) | OKLCH | Kegunaan | Rasio Kontras vs Latar**, diikuti **alasan konsep/suhu cahaya**, **aturan 60-30-10**, serta **kode token siap pakai**.
+Deliver palettes as a structured table (**Semantic Role | Hex (sRGB) | OKLCH | Usage | Contrast vs Surface**), accompanied by **temperature/concept rationale**, **60-30-10 rules**, and **ready-to-paste tokens**.
 
-- [ ] Lulus uji grayscale (hierarki value tegas tanpa bergantung pada hue).
-- [ ] Proporsi `60-30-10` terjaga; netral memiliki *undertone* halus; aksen langka & fokus.
-- [ ] Seluruh pasangan teks/UI dihitung dan lulus **WCAG 2.2 AA (`≥ 4.5:1` / `≥ 3.0:1`) + cek APCA**.
-- [ ] Aman terhadap buta warna (makna tidak bergantung pada warna semata).
-- [ ] Gradien diinterpolasi di `OKLCH` dengan dither/grain halus bebas banding; mode gelap menggunakan elevasi terang bertingkat.
-- [ ] Token terpusat dan tag warna export (`Display P3` / `sRGB` / `BT.709` / `ACEScg`) sinkron dengan medium target.
+- [ ] Passes grayscale squint check (clear value hierarchy without hue).
+- [ ] Respects `60-30-10` chroma budget; tinted neutrals; rare focal accents.
+- [ ] All text/UI pairs calculated and pass **WCAG 2.2 AA (`≥ 4.5:1` / `≥ 3.0:1`) + APCA check**.
+- [ ] Colorblind-safe (meaning never carried by hue alone).
+- [ ] Gradients interpolated `in oklch` with anti-banding grain; dark mode uses lighter elevated surfaces.
+- [ ] Centralized tokens and export color tags (`Display P3` / `sRGB` / `BT.709` / `ACEScg`) aligned to target medium.

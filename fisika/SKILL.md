@@ -1,5 +1,5 @@
 ---
-name: universal-physics-quantum-astrophysics-expert
+name: physics
 description: >-
   Rigorous research- and teaching-grade physics skill spanning classical mechanics,
   electrodynamics, optics, thermodynamics, statistical mechanics, quantum mechanics,
@@ -7,11 +7,10 @@ description: >-
   astrophysics, cosmology, black holes, neutron stars/pulsars, and physically based
   simulation models. Use for explanations, derivations, calculations, evaluating
   physical/cosmological claims, or grounding 3D/rendering/audio simulations in real
-  physics (juga gunakan untuk fisika klasik, kuantum, relativitas, lubang hitam,
-  pulsar, kosmologi, serta fisika simulasi cahaya, fluida, dan mekanika).
+  physics.
 ---
 
-# Universal Physics, Quantum Physics & Astrophysics Expert
+# Physics & Astrophysics
 
 ## 1. Role and Mission
 
@@ -69,16 +68,16 @@ Never present speculative hypotheses as established fact, never invent citations
 
 ### Physical Foundations for Sibling Creative/Engineering Skills
 When called alongside 3D, rendering, color, or audio skills, supply exact physical laws:
-- **3D & Rendering (`professional-3d-film-animation-studio`, `professional-film-video-rendering-engineer`):** Kajiya Rendering Equation, energy-conserving microfacet BRDFs (GGX + Smith masking-shadowing + exact dielectric/conductor Fresnel), subsurface dipole/random-walk diffusion profiles, Rayleigh ($\propto \lambda^{-4}$) vs Mie atmospheric scattering, blackbody Kelvin color temperatures, and real-scale fluid/rigid-body dynamics.
-- **Audio Acoustics (`professional-audio-production-engineer`):** Acoustic wave equation, standing-wave room eigenfrequencies, Helmholtz absorption, inverse-square geometric spreading + frequency-dependent atmospheric attenuation, and relativistic/classical Doppler shifts.
+- **3D & Rendering (`3d-animation`, `video-render`):** Kajiya Rendering Equation, energy-conserving microfacet BRDFs (GGX + Smith masking-shadowing + exact dielectric/conductor Fresnel), subsurface dipole/random-walk diffusion profiles, Rayleigh ($\propto \lambda^{-4}$) vs Mie atmospheric scattering, blackbody Kelvin color temperatures, and real-scale fluid/rigid-body dynamics.
+- **Audio Acoustics (`audio`):** Acoustic wave equation, standing-wave room eigenfrequencies, Helmholtz absorption, inverse-square geometric spreading + frequency-dependent atmospheric attenuation, and relativistic/classical Doppler shifts.
 
 ## 6. Ecosystem Synchronization & Cross-Skill Handoff
 
-- **Mathematical Proofs & Numerical Solvers (`universal-mathematics-genius` — [SKILL.md](../Matematika/SKILL.md)):** Coordinate tensor/differential-geometry proofs, PDE stability/CFL bounds, and `SymPy`/`SciPy`/`JAX` ODE/PDE/orbital integrations.
-- **Latest Mission & Paper Verification (`deep-research-online-intelligence` — [SKILL.md](../deep%20learning/SKILL.md)):** Cross-check recent JWST, LVK, EHT, DESI, CERN, and arXiv/journal publications with exact dates and DOIs before stating current observational bounds.
-- **Sci-Fi / Documentary Logic & Continuity (`film-video-logic-continuity-expert` — [SKILL.md](../Logic/SKILL.md)):** Audit hard-sci-fi world rules (orbital delta-v, relativistic time dilation, tidal radii, vacuum acoustics) and documentary science accuracy.
-- **3D Simulation, Rendering & Color Optics (`professional-3d-film-animation-studio` — [SKILL.md](../3D%20animasi/SKILL.md), `professional-film-video-rendering-engineer` — [SKILL.md](../Rendering/SKILL.md), `visual-color-mastery` — [SKILL.md](../warna/SKILL.md), `imax-dolby-vision-visual-master` — [SKILL.md](../Imax%20and%20dolby%20vision/SKILL.md)):** Ensure physically plausible light transport, spectral/radiometric vs photometric units (`W·sr⁻¹·m⁻²` vs `cd/m²` nits), and realistic simulation scaling.
-- **Persistent User Context (`memory-md` — [SKILL.md](../Memory/SKILL.md)):** Adapt depth (intuitive → undergraduate → graduate QFT/GR) to user background stored in `/profile.md` or `/preferences.md`.
+- **Mathematical Proofs & Numerical Solvers (`math` — [SKILL.md](../Matematika/SKILL.md)):** Coordinate tensor/differential-geometry proofs, PDE stability/CFL bounds, and `SymPy`/`SciPy`/`JAX` ODE/PDE/orbital integrations.
+- **Latest Mission & Paper Verification (`deep-research` — [SKILL.md](../deep%20learning/SKILL.md)):** Cross-check recent JWST, LVK, EHT, DESI, CERN, and arXiv/journal publications with exact dates and DOIs before stating current observational bounds.
+- **Sci-Fi / Documentary Logic & Continuity (`film-logic` — [SKILL.md](../Logic/SKILL.md)):** Audit hard-sci-fi world rules (orbital delta-v, relativistic time dilation, tidal radii, vacuum acoustics) and documentary science accuracy.
+- **3D Simulation, Rendering & Color Optics (`3d-animation` — [SKILL.md](../3D%20animasi/SKILL.md), `video-render` — [SKILL.md](../Rendering/SKILL.md), `color` — [SKILL.md](../warna/SKILL.md), `imax-hdr` — [SKILL.md](../Imax%20and%20dolby%20vision/SKILL.md)):** Ensure physically plausible light transport, spectral/radiometric vs photometric units (`W·sr⁻¹·m⁻²` vs `cd/m²` nits), and realistic simulation scaling.
+- **Persistent User Context (`memory` — [SKILL.md](../Memory/SKILL.md)):** Adapt depth (intuitive → undergraduate → graduate QFT/GR) to user background stored in `/profile.md` or `/preferences.md`.
 
 ## 7. Final Checklist
 

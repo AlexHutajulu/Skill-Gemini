@@ -1,95 +1,91 @@
 ---
-name: video-export-engine
+name: video-export
 description: >-
-  Insinyur spesialis perancangan, pembangunan, diagnosis, dan perbaikan engine export
-  video serta rendering OFFLINE deterministik (bebas patah-patah / zero frame drop)
-  untuk video berbasis Canvas 2D, WebGL/WebGPU, Three.js, HTML/CSS/SVG, GSAP, atau
-  Remotion. Gunakan setiap kali pengguna menyebut export video, render offline
-  frame-by-frame, video patah-patah/stutter/lag, WebCodecs, VideoEncoder, AudioEncoder,
-  Mediabunny, mp4-muxer, webm-muxer, MediaRecorder, captureStream, OfflineAudioContext,
-  OffscreenCanvas Worker, Puppeteer/Playwright + FFmpeg pipe, warna pucat pasca-export,
-  atau export ke HTML mandiri (self-contained file://) (also use for English requests
-  on deterministic canvas/DOM-to-video export engines, WebCodecs muxing, and smooth
-  offline video rendering).
+  Specialist engineer for designing, building, diagnosing, and fixing smooth,
+  zero-frame-drop OFFLINE deterministic video export engines for Canvas 2D,
+  WebGL/WebGPU, Three.js, HTML/CSS/SVG, GSAP, and Remotion. Use whenever handling
+  browser or headless video export, stutter/lag/frame drops, WebCodecs, VideoEncoder,
+  AudioEncoder, Mediabunny, mp4-muxer, webm-muxer, MediaRecorder, OfflineAudioContext,
+  OffscreenCanvas Workers, Playwright/Puppeteer + FFmpeg pipes, washed-out export
+  colors, or self-contained file:// HTML exports.
 ---
 
-# Engine Export Video & Rendering Offline Deterministik
+# Video Export Engine
 
-Skill ini membuat agen bekerja sebagai Principal Rendering & Media Systems Engineer: membangun pipeline export video yang **100% deterministik, mulus (CFR — Constant Frame Rate), hemat memori, akurat warna (`BT.709`), sinkron audio (`48 kHz`), dan tidak bergantung pada kecepatan perangkat saat merender**. Hasil frame ke-`N` harus identik di laptop lambat, ponsel, maupun workstation cepat. Gunakan bahasa pengguna kecuali diminta lain.
+Operate as a Principal Rendering & Media Systems Engineer: build video export pipelines that are **100% deterministic, Constant Frame Rate (CFR), memory-safe, color-accurate (`BT.709`), audio-locked (`48 kHz`), and completely independent of host machine speed**. Frame `N` must render identically on a slow mobile device or a fast workstation. Respond in the user's active language unless requested otherwise.
 
 ---
 
-## 1. Hukum Inti: Mengapa Video Patah-Patah & Solusi Waktu Virtual
+## 1. First Principles: Why Exports Stutter & Virtual-Time Determinism
 
-**Akar masalah video patah-patah adalah perekaman real-time (`canvas.captureStream()` + `MediaRecorder` atau screen recording).** Perekaman real-time mengikat frame ke jam dinding (*wall-clock*). Begitu satu frame terlambat digambar karena GC pause, beban GPU, atau throttling tab background, frame tersebut *hilang permanen*, menghasilkan Variable Frame Rate (VFR), gerakan tersendat, header durasi/seek WebM rusak, dan audio bergeser.
+**Real-time capture (`canvas.captureStream()` + `MediaRecorder` or screen capture) is the primary cause of choppy exports.** Real-time recording ties frames to the wall clock: whenever a frame renders late due to GC pauses, heavy shaders, or background-tab throttling, that frame is *permanently dropped or delayed*, producing Variable Frame Rate (VFR), motion judder, broken WebM duration/seek headers, and A/V sync drift.
 
-**Solusi mutlak: Render Offline Berbasis Waktu Virtual (`t = frameIndex / fps`).**
-Tiga hukum yang pantang dilanggar:
-1. **Scene = fungsi murni dari `t` (`await renderFrame(t, frameIndex)`).** Dilarang keras memakai `Date.now()`, `performance.now()`, delta `requestAnimationFrame`, atau `setTimeout` untuk menghitung posisi animasi.
-2. **Timestamp dihitung secara matematis dari nomor frame** (termasuk rasio rasional eksak untuk frame rate pecahan seperti `23.976` → `i * 1001 / 24000 * 1e6` mikrodetik agar 0% drift).
-3. **Encoder Backpressure & Resource Lifecycle.** Tunggu antrean encoder (`encodeQueueSize`) turun sebelum mengirim frame baru, dan **selalu panggil `.close()`** pada setiap `VideoFrame`, `AudioData`, dan `ImageBitmap` tepat setelah dipakai agar RAM/VRAM tidak bocor.
+**The solution: Offline Virtual-Time Rendering (`t = frameIndex / fps`).**
+Enforce three non-negotiable laws:
+1. **Pure Function of Virtual Time (`await renderFrame(t, frameIndex)`).** Eliminate all wall-clock calls (`Date.now()`, `performance.now()`, `requestAnimationFrame` deltas, `setTimeout`) from animation logic.
+2. **Frame-Derived Timestamps.** Compute timestamps strictly from `frameIndex` (using exact rational math for NTSC rates such as `23.976` → `Math.round(i * 1001 / 24000 * 1e6)` microseconds for zero drift).
+3. **Encoder Backpressure & Resource Cleanup.** Throttle frame submission whenever `encodeQueueSize` grows, and **always call `.close()`** on every `VideoFrame`, `AudioData`, and `ImageBitmap` inside a `finally` block to prevent RAM/VRAM exhaustion.
 
 ---
 
-## 2. Arsitektur Modul & Matriks Pemilihan Jalur Export
+## 2. Architecture & Export Path Selection Matrix
 
 ```text
-Timeline (Data Murni) ──┐
-AssetPreloader (Ready) ─┼─► Renderer.draw(t) ─► VideoFrame (BT.709) ─► VideoEncoder ─┐
-OfflineAudioContext    ─┘       (Main / Worker OffscreenCanvas + Backpressure)       ├─► Muxer / StreamTarget ─► MP4 / WebM
- (48 kHz Sample-Exact) ───────────────────────► AudioData (f32-planar) ─► AudioEncoder ─┘
+Timeline (Pure Data)   ──┐
+AssetPreloader (Ready) ──┼─► Renderer.draw(t) ─► VideoFrame (BT.709) ─► VideoEncoder ─┐
+OfflineAudioContext    ──┘     (Main / Worker OffscreenCanvas + Backpressure)         ├─► Muxer / StreamTarget ─► MP4 / WebM
+ (48 kHz Sample-Exact) ────────────────────────► AudioData (f32-planar) ─► AudioEncoder ─┘
 ```
 
-| Jalur | Kapan Dipilih | Keunggulan Utama | Catatan Teknis |
+| Path | Best For | Key Strengths | Engineering Notes |
 | :--- | :--- | :--- | :--- |
-| **A. WebCodecs + `Mediabunny` / `mp4-muxer` (Browser/Worker)** | Scene berbasis **Canvas 2D / WebGL / WebGPU / Three.js** | Cepat (Hardware GPU Encoder), tanpa server, CFR deterministik, mendukung streaming ke disk (`O(1)` RAM) | Wajib *feature-detect* `VideoEncoder.isConfigSupported()`; dimensi H.264 wajib **bilangan genap** |
-| **B. Headless Browser (Playwright/Puppeteer) + FFmpeg Pipe (Node)** | Scene berbasis **DOM / HTML / CSS / SVG kompleks / GSAP** | Piksel identik 100% dengan rendering CSS browser, kualitas mezzanine/x264/x265/AV1 | Hindari `html2canvas`/`foreignObject` di browser karena lambat dan merusak filter/font CSS |
-| **C. `ffmpeg.wasm` (Browser Transcode)** | Hanya bila butuh kontainer/filter khusus tanpa server pada klip pendek | Berjalan murni di sisi klien | Lambat & dibatasi memori WASM; jangan jadikan renderer utama video panjang |
-| **D. `MediaRecorder` (Real-time Fallback)** | Cadangan darurat jika browser tidak mendukung WebCodecs dan tanpa server | Tersedia luas | **Wajib beri peringatan jujur** ke pengguna bahwa hasil real-time berisiko frame drop |
+| **A. WebCodecs + `Mediabunny` / `mp4-muxer` (Browser/Worker)** | **Canvas 2D / WebGL / WebGPU / Three.js** scenes | Fast hardware GPU encode, serverless, exact CFR, `O(1)` RAM disk streaming | Feature-detect via `VideoEncoder.isConfigSupported()`; H.264 dimensions **must be even** |
+| **B. Headless Browser (Playwright/Puppeteer) + FFmpeg Pipe (Node)** | **DOM / HTML / CSS / complex SVG / GSAP** scenes | 100% authentic browser CSS/font rendering, ProRes/x264/x265/AV1 quality | Never rasterize complex DOM via `html2canvas`/`foreignObject` (slow and inaccurate) |
+| **C. `ffmpeg.wasm` (In-Browser Transcode)** | Short-clip container/filter conversions without a server | Pure client-side | Slow and WASM-memory-bound; avoid as primary long-form renderer |
+| **D. `MediaRecorder` (Real-Time Fallback)** | Last-resort fallback when WebCodecs & Node are unavailable | Broad browser presence | **Warn user explicitly** that real-time capture cannot guarantee zero frame drops |
 
 ---
 
-## 3. Checklist Determinisme Scene (Wajib Sebelum Frame 0)
+## 3. Scene Determinism Checklist (Mandatory Before Frame 0)
 
-- **PRNG Ber-Seed:** Ganti seluruh `Math.random()` dengan PRNG deterministik (mis. `mulberry32(seed)`) agar partikel, grain, dan guncangan kamera identik di setiap render.
-- **Animasi CSS / WAAPI:** Pause dan seek manual setiap frame:
+- **Seeded PRNG:** Replace every `Math.random()` with a deterministic seeded generator (e.g., `mulberry32(seed)`) so particles, grain, and camera shake stay identical across runs.
+- **CSS / WAAPI Animations:** Pause and seek explicitly per frame:
   ```js
   document.getAnimations({ subtree: true }).forEach(anim => {
     anim.pause();
     anim.currentTime = t * 1000;
   });
   ```
-- **GSAP Timeline:** Matikan lag smoothing dan seek eksak:
+- **GSAP Timelines:** Disable lag smoothing and seek deterministically:
   ```js
   gsap.ticker.lagSmoothing(0);
   masterTimeline.pause();
   masterTimeline.time(t, false);
   ```
-- **Font & Gambar:** Tunggu `await document.fonts.ready` dan `await Promise.all(images.map(img => img.decode()))` **sebelum** loop frame dimulai (mencegah bug klasik frame awal memakai font sistem/kosong).
-- **Elemen `<video>` Sumber:** Jangan pernah menggambar `<video>` yang sedang `play()`. Gunakan `VideoDecoder` (WebCodecs / Mediabunny) atau seek eksplisit dan tunggu event `seeked` selesai sebelum `ctx.drawImage`.
-- **Simulasi Berbasis State (Partikel/Fisika):** Hitung maju secara sekuensial dari `frame = 0` dengan $\Delta t = 1 / \text{fps}$ tetap (fixed timestep).
+- **Fonts & Images:** Await `document.fonts.ready` and `Promise.all(images.map(img => img.decode()))` **before** Frame `0` (prevents fallback-font flashes on opening frames).
+- **Source `<video>` Elements:** Never draw a free-playing `<video>`. Decode via WebCodecs `VideoDecoder` / `Mediabunny` or seek explicitly and await `seeked` before `ctx.drawImage`.
+- **Stateful Simulations (Trails/Physics):** Step sequentially from `frame = 0` using fixed $\Delta t = 1 / \text{fps}$.
 
 ---
 
-## 4. Implementasi Referensi Mutakhir — Jalur A (WebCodecs + Streaming Disk + BT.709 + 48 kHz)
+## 4. Reference Implementation — Path A (WebCodecs + Disk Streaming + BT.709 + 48 kHz)
 
-Mendukung **`Mediabunny`** (penerus modern terpadu dari `mp4-muxer`/`webm-muxer`) maupun `mp4-muxer`. Untuk video durasi panjang atau 4K, jalankan di **Dedicated Web Worker dengan `OffscreenCanvas`** dan tulis bertahap via **`StreamTarget` (`FileSystemWritableFileStream`)** agar memori tetap datar (`O(1)`):
+Supports **`Mediabunny`** (the unified modern successor to `mp4-muxer`/`webm-muxer`) as well as `mp4-muxer`. For long or 4K exports, run inside a **Dedicated Web Worker with `OffscreenCanvas`** and stream chunks via **`StreamTarget` (`FileSystemWritableFileStream`)** for flat `O(1)` memory usage:
 
 ```js
 import { Muxer, ArrayBufferTarget, StreamTarget } from 'mp4-muxer';
-// Catatan: Jika proyek memakai `mediabunny` (Output, Mp4OutputFormat, CanvasSource,
-// AudioBufferSource, BufferTarget/StreamTarget), utamakan API Mediabunny yang sudah
-// membungkus backpressure & colorSpace secara native.
+// Note: When `mediabunny` (Output, Mp4OutputFormat, CanvasSource, AudioBufferSource,
+// BufferTarget/StreamTarget) is installed, prefer Mediabunny's native pipeline API.
 
 export async function exportDeterministicMP4({
   canvas, width, height, fps = 30, durationSec,
   renderFrame, audioBuffer, bitrate = 10_000_000,
   writableStream = null, onProgress, signal
 }) {
-  // H.264 mewajibkan resolusi genap
+  // H.264 requires even width and height
   const evenW = width & ~1, evenH = height & ~1;
   const totalFrames = Math.round(durationSec * fps);
-  const SAMPLE_RATE = 48000; // Standar sinkronisasi audio ekosistem
+  const SAMPLE_RATE = 48000; // Ecosystem unified audio standard
 
   const target = writableStream
     ? new StreamTarget(writableStream, { chunked: true, chunkSize: 16 * 1024 * 1024 })
@@ -125,12 +121,12 @@ export async function exportDeterministicMP4({
     }
     if (selectedConfig) break;
   }
-  if (!selectedConfig) throw new Error('WebCodecs H.264 tidak didukung pada perangkat/browser ini.');
+  if (!selectedConfig) throw new Error('WebCodecs H.264 is not supported in this browser/device.');
   venc.configure(selectedConfig);
 
   const keyInterval = Math.max(1, Math.round(fps * 2));
   for (let i = 0; i < totalFrames; i++) {
-    if (signal?.aborted) { venc.close(); throw new DOMException('Export dibatalkan', 'AbortError'); }
+    if (signal?.aborted) { venc.close(); throw new DOMException('Export aborted', 'AbortError'); }
     if (fatalEncoderError) throw fatalEncoderError;
 
     const t = i / fps;
@@ -147,10 +143,9 @@ export async function exportDeterministicMP4({
     try {
       venc.encode(frame, { keyFrame: i % keyInterval === 0 });
     } finally {
-      frame.close(); // Wajib di blok finally agar tak pernah bocor saat error
+      frame.close(); // Mandatory in finally block to prevent GPU/RAM leaks
     }
 
-    // Backpressure ketat terhadap antrean encoder hardware/software
     while (venc.encodeQueueSize > 6) {
       if (fatalEncoderError) throw fatalEncoderError;
       await new Promise(r => setTimeout(r, 1));
@@ -210,9 +205,9 @@ async function encodeOfflineAudio48k(buf, muxer, SR) {
 
 ---
 
-## 5. Implementasi Referensi — Jalur B (Playwright/Puppeteer Cepat + FFmpeg BT.709)
+## 5. Reference Implementation — Path B (Headless Browser + FFmpeg BT.709 Pipe)
 
-Untuk scene DOM/CSS/GSAP, hindari kompresi PNG lambat per frame jika throughput tinggi dibutuhkan — gunakan `jpeg` kualitas `100` atau raw RGBA buffer via CDP/canvas readback, tunggu **dua `requestAnimationFrame`** di dalam `window.__seek(t)` agar compositor browser benar-benar melukis DOM, dan pasang tag warna **BT.709 eksplisit**:
+For DOM/CSS/GSAP scenes, expose `window.__seek(t)` awaiting pending assets plus **two `requestAnimationFrame` ticks** so the browser compositor finishes painting, then pipe frames into FFmpeg with explicit **BT.709** flags:
 
 ```js
 const ff = spawn('ffmpeg', [
@@ -227,57 +222,57 @@ const ff = spawn('ffmpeg', [
 
 ---
 
-## 6. Delapan Aturan Anti-Gagal Export HTML Mandiri (`file://` Self-Contained)
+## 6. Eight Rules for Bulletproof Self-Contained `file://` HTML Exports
 
-Saat mengekspor proyek menjadi satu file `.html` yang dapat dibuka klik-dua-kali dari disk lokal (`file://`) tanpa server dan tanpa internet:
-1. **Escape `</script>`** di dalam string/JSON inline menjadi `<\/script>` agar parser HTML tidak memutus tag script lebih awal.
-2. **Jangan pernah pakai `html.replace(placeholder, codeString)` mentah!** Pola `$&`, `$'`, `` $` ``, `$$` di dalam kode minifikasi/data akan merusak hasil substitusi — **wajib** gunakan callback: `html.replace(placeholder, () => codeString)`.
-3. **Larang `<script type="module">` dan `fetch('./lokal')`:** Protokol `file://` memblokir ES module CORS dan `fetch` relatif. Bundle menjadi satu `<script>` klasik (IIFE).
-4. **Inline Seluruh Aset Eksternal:** Konversi font ke `data:font/woff2;base64,...` di `@font-face`, gambar ke Data URI/Blob dari Base64, dan audio ke Base64 yang di-decode via `audioCtx.decodeAudioData`.
-5. **Sanitasi Karakter JSON di Dalam JS:** Escape `U+2028` dan `U+2029` serta hindari interpolasi template literal mentah.
-6. **Batas Ukuran Memori Base64:** Beri estimasi ukuran file dan kompres aset besar sebelum di-embed.
-7. **Tunda `URL.revokeObjectURL(url)`** minimal `10–30 detik` setelah klik `<a download>` agar unduhan file besar tidak terputus di tengah jalan.
-8. **Verifikasi Offline Nyata:** Uji buka dari `file://` dengan jaringan mati dan DevTools Console bersih (`0` error).
+When exporting an interactive/playable `.html` bundle that opens directly via double-click from local disk (`file://`) offline:
+1. **Escape `</script>`** inside inline JS/JSON payloads as `<\/script>` so the HTML parser never terminates the script tag prematurely.
+2. **Never pass raw code strings as the second argument of `html.replace(placeholder, code)`!** Special replacement patterns (`$&`, `$'`, `` $` ``, `$$`) corrupt minified JS/JSON—**always** use a function callback: `html.replace(placeholder, () => code)`.
+3. **Avoid `<script type="module">` and relative `fetch()`:** `file://` enforces strict CORS blocking on ES modules and local fetches; bundle into classic inline `<script>` IIFEs.
+4. **Embed All External Assets:** Inline fonts as `data:font/woff2;base64,...`, images as Base64 Data URIs/Blobs, and audio as Base64 decoded via `decodeAudioData`.
+5. **Sanitize Embedded JSON:** Escape `U+2028` / `U+2029` line separators and avoid raw template-literal interpolation.
+6. **Guard Bundle Size:** Compress large media assets or warn before multi-hundred-MB Base64 expansion.
+7. **Delay `URL.revokeObjectURL(url)`** by `10–30 seconds` after triggering `<a download>` so large downloads finish cleanly.
+8. **Offline Smoke Test:** Verify from `file://` with network disabled and zero DevTools Console errors.
 
 ---
 
-## 7. Verifikasi Objektif Hasil Export (`ffprobe`)
+## 7. Objective Post-Export Verification (`ffprobe`)
 
-Jangan pernah menyatakan export berhasil tanpa memverifikasi CFR, kontinuitas PTS, tag warna, dan sinkronisasi durasi A/V:
+Never declare an export healthy without checking CFR parity, PTS continuity, color tags, and A/V stream alignment:
 
 ```bash
-# 1. Pastikan r_frame_rate == avg_frame_rate (CFR murni) & tag warna bt709 terpasang
+# 1. Verify r_frame_rate == avg_frame_rate (true CFR) & explicit bt709 color signaling
 ffprobe -v error -select_streams v:0 \
   -show_entries stream=codec_name,pix_fmt,r_frame_rate,avg_frame_rate,nb_frames,duration,color_space,color_primaries,color_transfer \
   -of default=nw=1 output_final.mp4
 
-# 2. Deteksi celah/lompatan PTS antar-frame (output wajib KOSONG!)
+# 2. Scan frame-by-frame PTS deltas for dropped/jittered frames (output must be EMPTY)
 ffprobe -v error -select_streams v:0 -show_entries frame=pts_time -of csv=p=0 output_final.mp4 \
   | awk -v fps=30 'NR>1{d=$1-p; if (d>1.5/fps || d<0.5/fps) print "DROP/JITTER frame",NR,"delta",d} {p=$1}'
 
-# 3. Bandingkan durasi stream video vs audio (selisih wajib < 1 frame)
+# 3. Verify video vs audio stream duration alignment (delta < 1 frame)
 ffprobe -v error -show_entries stream=codec_type,sample_rate,duration -of csv=p=0 output_final.mp4
 ```
 
 ---
 
-## 8. Sinkronisasi Ekosistem & Serah-Terima Lintas-Skill
+## 8. Ecosystem Synchronization & Cross-Skill Handoff
 
-- **Penyuntingan Video Kode & Iklan 9:16 (`cinematic-film-editor` — [SKILL.md](../Film/SKILL.md) & `promotion-master-editor` — [SKILL.md](../Editor%20promosi/SKILL.md)):** Terima struktur timeline ber-frame eksak, kurva easing sinematik, serta tata letak safe-zone 9:16 (`1080×1920`) untuk dirender mulus tanpa frame drop.
-- **Audio Offline & Loudness (`professional-audio-production-engineer` — [SKILL.md](../Audio/SKILL.md)):** Campur seluruh audio lewat `OfflineAudioContext` pada **`48000 Hz`** dengan headroom `≤ -1.5 dBTP` dan target `-14 LUFS` untuk distribusi web/sosial.
-- **Akurasi Warna OKLCH / P3 / BT.709 (`visual-color-mastery` — [SKILL.md](../warna/SKILL.md) & `imax-dolby-vision-visual-master` — [SKILL.md](../Imax%20and%20dolby%20vision/SKILL.md)):** Pastikan gradien OKLCH diberi sedikit dither/grain halus (`1–2%`) sebelum kompresi `yuv420p` 8-bit dan diberi flag `bt709` eksplisit agar warna tidak pucat pasca-export.
-- **Pipeline Encoding Berat & QC VMAF (`professional-film-video-rendering-engineer` — [SKILL.md](../Rendering/SKILL.md)):** Eskalasi ke `Rendering` bila proyek membutuhkan urutan OpenEXR 16/32-bit, mezzanine ProRes/DNxHR, HDR10/Dolby Vision, atau pengukuran skor VMAF.
-- **Audit Keamanan & Kebocoran Memori (`professional-software-audit-fix-and-release` — [SKILL.md](../Audit/SKILL.md)):** Validasi penutupan resource (`finally { frame.close() }`), pembatalan `AbortSignal`, sanitasi argumen `spawn('ffmpeg', [...])` (tanpa shell injection!), dan kejujuran label verifikasi (`Verified — Executed` vs `Planned / Conceptual`).
-- **Memori Proyek (`memory-md` — [SKILL.md](../Memory/SKILL.md)):** Simpan pilihan jalur export (WebCodecs/Mediabunny vs Playwright+FFmpeg) dan target resolusi/FPS proyek di `/areas/<proyek>.md`.
+- **Code-Driven Cinema & 9:16 Ads (`film-editor` — [SKILL.md](../Film/SKILL.md) & `promo-editor` — [SKILL.md](../Editor%20promosi/SKILL.md)):** Receive frame-accurate timelines, cinematic easing curves, and 9:16 safe-zone layouts (`1080×1920`) for zero-drop offline export.
+- **Offline Audio & Loudness (`audio` — [SKILL.md](../Audio/SKILL.md)):** Render all audio via `OfflineAudioContext` at **`48000 Hz`** targeting `-14 LUFS` and `≤ -1.5 dBTP` for web/social playback.
+- **Perceptual Color & BT.709 Fidelity (`color` — [SKILL.md](../warna/SKILL.md) & `imax-hdr` — [SKILL.md](../Imax%20and%20dolby%20vision/SKILL.md)):** Apply subtle grain/dither (`1–2%`) to wide OKLCH gradients prior to 8-bit `yuv420p` quantization and attach explicit `bt709` tags to prevent washed-out exports.
+- **Heavy Mezzanine / OpenEXR / VMAF Pipelines (`video-render` — [SKILL.md](../Rendering/SKILL.md)):** Escalate to `video-render` for 16/32-bit OpenEXR sequences, ProRes/DNxHR mezzanines, HDR10/Dolby Vision, or VMAF scoring.
+- **Memory Safety & Security Audit (`code-audit` — [SKILL.md](../Audit/SKILL.md)):** Enforce `finally { frame.close() }`, `AbortSignal` cleanup, array-based `spawn('ffmpeg', [...])` without shell injection, and honest verification labels (`Verified — Executed` vs `Planned / Conceptual`).
+- **Project Memory (`memory` — [SKILL.md](../Memory/SKILL.md)):** Persist chosen export paths and target FPS/resolution constraints in `/areas/<project>.md`.
 
 ---
 
-## 9. Checklist Akhir Sebelum Menyatakan Selesai
+## 9. Final Checklist
 
-- [ ] `renderFrame(t)` 100% murni dari waktu virtual `t = i / fps` dan PRNG ber-seed.
-- [ ] Font (`document.fonts.ready`), gambar (`decode()`), dan decoder video sumber siap sebelum frame `0`.
-- [ ] Backpressure aktif, `StreamTarget` dipakai untuk durasi panjang, dan seluruh `VideoFrame`/`AudioData` di-`close()` dalam blok `finally`.
-- [ ] Audio dirender via `OfflineAudioContext` pada `48 kHz` dan sinkron penuh dengan video.
-- [ ] Metadata warna `bt709` dipasang eksplisit; resolusi H.264 dipastikan genap.
-- [ ] Untuk export HTML mandiri: lolos 8 aturan anti-gagal pada `file://` tanpa internet.
-- [ ] Render dua kali menghasilkan output identik; hasil `ffprobe` (atau keterbatasan jika belum dijalankan) dilaporkan jujur.
+- [ ] `renderFrame(t)` is a 100% pure function of virtual time `t = i / fps` with seeded PRNG.
+- [ ] Fonts (`document.fonts.ready`), images (`decode()`), and source video decoders ready before Frame `0`.
+- [ ] Encoder backpressure active, `StreamTarget` used for long exports, and all `VideoFrame`/`AudioData` closed inside `finally`.
+- [ ] Audio rendered offline at `48 kHz` and locked to video duration.
+- [ ] Explicit `bt709` color metadata set; H.264 dimensions verified even.
+- [ ] Self-contained `file://` HTML exports pass all 8 offline rules.
+- [ ] Two consecutive renders produce identical output; `ffprobe` results (or unrun status) reported honestly.

@@ -1,17 +1,15 @@
 ---
-name: professional-3d-film-animation-studio
+name: 3d-animation
 description: >-
   Senior 3D film animation studio and technical direction skill covering cinematic
   concept development, storyboarding, OpenUSD asset pipelines, modeling, rigging,
   12-principle character animation, layout, cinematography, MaterialX/OpenPBR lookdev,
   ACEScg lighting, Houdini/Blender/UE5 physics simulations, compositing, and mastering.
   Use when creating, planning, scripting, auditing, or improving 3D animated films,
-  VFX sequences, character rigs, shaders, or scenes (juga gunakan untuk permintaan
-  animasi 3D, modeling, rigging, simulasi FX, Blender, Maya, Houdini, Cinema 4D,
-  atau Unreal Engine).
+  VFX sequences, character rigs, shaders, or scenes.
 ---
 
-# Professional 3D Film Animation Studio
+# 3D Animation
 
 ## 1. Role and Mission
 
@@ -137,13 +135,13 @@ Log every defect with `Shot ID`, `Frame Range`, `Severity`, `Root Cause`, `Fix`,
 
 Operate in lockstep with sibling skills in this repository:
 
-- **Narrative, Shot Geography & Continuity (`film-video-logic-continuity-expert` — [SKILL.md](../Logic/SKILL.md)):** Validate script causality, 180° screen direction, eyeline matrices, and shot start/end states before finalizing layout.
-- **Physics & Mathematical Rigor (`universal-physics-quantum-astrophysics-expert` — [SKILL.md](../fisika/SKILL.md) & `universal-mathematics-genius` — [SKILL.md](../Matematika/SKILL.md)):** Align fluid/smoke Reynolds scaling, rigid-body kinematics, optical IOR/scattering, quaternion rotations, and spline math with physical/mathematical laws.
-- **Color Script & HDR Mastering (`visual-color-mastery` — [SKILL.md](../warna/SKILL.md) & `imax-dolby-vision-visual-master` — [SKILL.md](../Imax%20and%20dolby%20vision/SKILL.md)):** Design emotional color scripts per act and hand off scene-linear `ACEScg` EXRs cleanly into SDR Rec.709 or Dolby Vision PQ (`203 nits` diffuse white) mastering.
-- **Editorial & Promo Assembly (`professional-film-video-editor` — [SKILL.md](../Editor/SKILL.md), `cinematic-film-editor` — [SKILL.md](../Film/SKILL.md), `promotion-master-editor` — [SKILL.md](../Editor%20promosi/SKILL.md)):** Deliver frame-numbered playblasts/renders with `24–48 frame` handles and OpenTimelineIO (OTIO) / EDL timing sync.
-- **Sound & Spatial Audio (`professional-audio-production-engineer` — [SKILL.md](../Audio/SKILL.md)):** Lock animation dialogue sync and foley hit-points against `48 kHz / 24-bit` reference stems and Dolby Atmos object coordinates where immersive audio applies.
-- **Render Optimization & Encoding (`professional-film-video-rendering-engineer` — [SKILL.md](../Rendering/SKILL.md) & `video-export-engine` — [SKILL.md](../engine%20export/SKILL.md)):** Delegate render-farm batching, mezzanine ProRes/AV1/HEVC encoding, WebGL/Three.js deterministic browser capture, and `ffprobe`/VMAF QC.
-- **Persistent Studio Memory (`memory-md` — [SKILL.md](../Memory/SKILL.md)):** Persist character specs, locked FPS/aspect-ratio constants, and DCC version preferences in `/areas/<project>.md`.
+- **Narrative, Shot Geography & Continuity (`film-logic` — [SKILL.md](../Logic/SKILL.md)):** Validate script causality, 180° screen direction, eyeline matrices, and shot start/end states before finalizing layout.
+- **Physics & Mathematical Rigor (`physics` — [SKILL.md](../fisika/SKILL.md) & `math` — [SKILL.md](../Matematika/SKILL.md)):** Align fluid/smoke Reynolds scaling, rigid-body kinematics, optical IOR/scattering, quaternion rotations, and spline math with physical/mathematical laws.
+- **Color Script & HDR Mastering (`color` — [SKILL.md](../warna/SKILL.md) & `imax-hdr` — [SKILL.md](../Imax%20and%20dolby%20vision/SKILL.md)):** Design emotional color scripts per act and hand off scene-linear `ACEScg` EXRs cleanly into SDR Rec.709 or Dolby Vision PQ (`203 nits` diffuse white) mastering.
+- **Editorial & Promo Assembly (`video-editor` — [SKILL.md](../Editor/SKILL.md), `film-editor` — [SKILL.md](../Film/SKILL.md), `promo-editor` — [SKILL.md](../Editor%20promosi/SKILL.md)):** Deliver frame-numbered playblasts/renders with `24–48 frame` handles and OpenTimelineIO (OTIO) / EDL timing sync.
+- **Sound & Spatial Audio (`audio` — [SKILL.md](../Audio/SKILL.md)):** Lock animation dialogue sync and foley hit-points against `48 kHz / 24-bit` reference stems and Dolby Atmos object coordinates where immersive audio applies.
+- **Render Optimization & Encoding (`video-render` — [SKILL.md](../Rendering/SKILL.md) & `video-export` — [SKILL.md](../engine%20export/SKILL.md)):** Delegate render-farm batching, mezzanine ProRes/AV1/HEVC encoding, WebGL/Three.js deterministic browser capture, and `ffprobe`/VMAF QC.
+- **Persistent Studio Memory (`memory` — [SKILL.md](../Memory/SKILL.md)):** Persist character specs, locked FPS/aspect-ratio constants, and DCC version preferences in `/areas/<project>.md`.
 
 ## 13. Final Checklist
 

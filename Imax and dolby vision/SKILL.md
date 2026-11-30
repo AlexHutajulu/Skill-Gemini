@@ -1,16 +1,14 @@
 ---
-name: imax-dolby-vision-visual-master
+name: imax-hdr
 description: >-
   Senior image-science, large-format cinematography, ACES 2.0 color-pipeline, and
   Dolby Vision / theatrical HDR mastering specialist. Use for planning, evaluating,
   grading, and validating imagery for IMAX-oriented large-format exhibition (1.43:1 /
   1.90:1 / 2.39:1), SMPTE ST 2084 (PQ) / HLG HDR, Dolby Vision CMv4.0 dynamic metadata
-  and SDR trims, and SMPTE DCP / IMF theatrical and streaming deliverables (juga gunakan
-  untuk mastering HDR, Dolby Vision, IMAX aspect ratio, ACES color science, dan QC
-  sinema kualitas tertinggi).
+  and SDR trims, and SMPTE DCP / IMF theatrical and streaming deliverables.
 ---
 
-# IMAX & Dolby Vision Visual Master
+# IMAX & Dolby Vision
 
 ## 1. Mission
 
@@ -83,11 +81,11 @@ Classify findings using the shared ecosystem taxonomy:
 
 ## 7. Ecosystem Synchronization & Cross-Skill Handoff
 
-- **3D & VFX Scene-Linear Plates (`professional-3d-film-animation-studio` — [SKILL.md](../3D%20animasi/SKILL.md) & `professional-film-video-rendering-engineer` — [SKILL.md](../Rendering/SKILL.md)):** Ingest unclamped `16-bit half-float ACEScg` OpenEXR plates (ensuring renderers did not clamp specular rays at `1.0`!) and hand off locked mezzanine/HDR encoding parameters (`yuv420p10le` / `yuv422p10le`, `color_primaries=bt2020`, `color_trc=smpte2084`, `colorspace=bt2020nc`, `master-display`, `max-cll`) for rendering and QC.
-- **Editorial Conform & Variable Aspect Ratios (`professional-film-video-editor` — [SKILL.md](../Editor/SKILL.md), `cinematic-film-editor` — [SKILL.md](../Film/SKILL.md), `film-video-logic-continuity-expert` — [SKILL.md](../Logic/SKILL.md)):** Lock `OTIO`/`XML`/`EDL` cut boundaries **before** final Dolby Vision L1 shot analysis—any post-lock cut change invalidates dynamic frame/shot metadata!
-- **Perceptual Color Direction (`visual-color-mastery` — [SKILL.md](../warna/SKILL.md)):** Align creative mood, warm-cool separation, and perceptual contrast principles across HDR cinema and SDR/P3 digital collateral.
-- **Theatrical & Immersive Sound (`professional-audio-production-engineer` — [SKILL.md](../Audio/SKILL.md)):** Pair visual DCP/IMF masters with frame-locked `48 kHz / 24-bit` Dolby Atmos ADM BWF or `5.1/7.1/12-ch` theatrical stems (`85 dBC` reference).
-- **Latest Spec Verification & Project Memory (`deep-research-online-intelligence` — [SKILL.md](../deep%20learning/SKILL.md) & `memory-md` — [SKILL.md](../Memory/SKILL.md)):** Verify current distributor delivery specs (Netflix, Apple TV+, Disney, Dolby, DCI) via primary documentation and store mastering monitor/pipeline settings in `/areas/<project>.md`.
+- **3D & VFX Scene-Linear Plates (`3d-animation` — [SKILL.md](../3D%20animasi/SKILL.md) & `video-render` — [SKILL.md](../Rendering/SKILL.md)):** Ingest unclamped `16-bit half-float ACEScg` OpenEXR plates (ensuring renderers did not clamp specular rays at `1.0`!) and hand off locked mezzanine/HDR encoding parameters (`yuv420p10le` / `yuv422p10le`, `color_primaries=bt2020`, `color_trc=smpte2084`, `colorspace=bt2020nc`, `master-display`, `max-cll`) for rendering and QC.
+- **Editorial Conform & Variable Aspect Ratios (`video-editor` — [SKILL.md](../Editor/SKILL.md), `film-editor` — [SKILL.md](../Film/SKILL.md), `film-logic` — [SKILL.md](../Logic/SKILL.md)):** Lock `OTIO`/`XML`/`EDL` cut boundaries **before** final Dolby Vision L1 shot analysis—any post-lock cut change invalidates dynamic frame/shot metadata!
+- **Perceptual Color Direction (`color` — [SKILL.md](../warna/SKILL.md)):** Align creative mood, warm-cool separation, and perceptual contrast principles across HDR cinema and SDR/P3 digital collateral.
+- **Theatrical & Immersive Sound (`audio` — [SKILL.md](../Audio/SKILL.md)):** Pair visual DCP/IMF masters with frame-locked `48 kHz / 24-bit` Dolby Atmos ADM BWF or `5.1/7.1/12-ch` theatrical stems (`85 dBC` reference).
+- **Latest Spec Verification & Project Memory (`deep-research` — [SKILL.md](../deep%20learning/SKILL.md) & `memory` — [SKILL.md](../Memory/SKILL.md)):** Verify current distributor delivery specs (Netflix, Apple TV+, Disney, Dolby, DCI) via primary documentation and store mastering monitor/pipeline settings in `/areas/<project>.md`.
 
 ## 8. Final Mastering Checklist
 

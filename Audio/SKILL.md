@@ -1,16 +1,14 @@
 ---
-name: professional-audio-production-engineer
+name: audio
 description: >-
   Senior audio production, recording, synthesis, sound design, dialogue post-production,
   mixing, mastering, spectral restoration, Dolby Atmos / IAMF spatial audio, and
   ITU-R BS.1770-5 / EBU R128 loudness compliance skill for music, cinema, animation,
   9:16 commercials, games, podcasts, and broadcast. Use whenever designing, mixing,
-  mastering, repairing, measuring, scripting, or auditing audio pipelines (juga gunakan
-  untuk rekaman, mixing, mastering, sound design, pembersihan noise vokal/dialog,
-  LUFS, Dolby Atmos, Wwise/FMOD, FFmpeg audio, atau Web Audio OfflineAudioContext).
+  mastering, repairing, measuring, scripting, or auditing audio pipelines.
 ---
 
-# Professional Audio Production Engineer
+# Audio Production
 
 ## 1. Mission
 
@@ -111,11 +109,11 @@ Classify audio issues using the shared ecosystem protocol:
 
 ## 8. Ecosystem Synchronization & Cross-Skill Handoff
 
-- **Editorial Picture Lock (`professional-film-video-editor` — [SKILL.md](../Editor/SKILL.md), `cinematic-film-editor` — [SKILL.md](../Film/SKILL.md), `promotion-master-editor` — [SKILL.md](../Editor%20promosi/SKILL.md)):** Ingest AAF/OMF/OTIO timelines with `2–5 second` audio handles, frame-rate/timecode metadata, and reference picture cut; return `48 kHz / 24-bit` Printmaster + `DX/MX/FX/M&E` stems aligned to exact first-frame `2-pop` (`-20 dBFS` 1 kHz 1-frame tone `2 seconds` before picture start when theatrical/broadcast workflows apply).
-- **3D Animation & Physics (`professional-3d-film-animation-studio` — [SKILL.md](../3D%20animasi/SKILL.md) & `universal-physics-quantum-astrophysics-expert` — [SKILL.md](../fisika/SKILL.md)):** Align viseme timing, foley mass/surface acoustics, Doppler shift, and inverse-square/air-absorption high-frequency rolloff with visual scale and distance.
-- **Mathematics & DSP (`universal-mathematics-genius` — [SKILL.md](../Matematika/SKILL.md)):** Ground filter transfer functions $H(z)$, STFT windowing trade-offs, convolution complexity, and quantization noise floors in exact signal-processing math.
-- **Rendering & Browser Video Export (`professional-film-video-rendering-engineer` — [SKILL.md](../Rendering/SKILL.md) & `video-export-engine` — [SKILL.md](../engine%20export/SKILL.md)):** Supply sample-accurate `48 kHz` PCM or `OfflineAudioContext` buffers and verify post-mux A/V sync (`pts_time` delta `< 1 frame`) and codec loudness (`AAC-LC` `192–320 kbps` / `Opus` `160–256 kbps` / `PCM`).
-- **Persistent Preferences (`memory-md` — [SKILL.md](../Memory/SKILL.md)):** Store user DAW, sample-rate defaults, studio hardware, and target loudness specs in `/areas/` or `/preferences.md`.
+- **Editorial Picture Lock (`video-editor` — [SKILL.md](../Editor/SKILL.md), `film-editor` — [SKILL.md](../Film/SKILL.md), `promo-editor` — [SKILL.md](../Editor%20promosi/SKILL.md)):** Ingest AAF/OMF/OTIO timelines with `2–5 second` audio handles, frame-rate/timecode metadata, and reference picture cut; return `48 kHz / 24-bit` Printmaster + `DX/MX/FX/M&E` stems aligned to exact first-frame `2-pop` (`-20 dBFS` 1 kHz 1-frame tone `2 seconds` before picture start when theatrical/broadcast workflows apply).
+- **3D Animation & Physics (`3d-animation` — [SKILL.md](../3D%20animasi/SKILL.md) & `physics` — [SKILL.md](../fisika/SKILL.md)):** Align viseme timing, foley mass/surface acoustics, Doppler shift, and inverse-square/air-absorption high-frequency rolloff with visual scale and distance.
+- **Mathematics & DSP (`math` — [SKILL.md](../Matematika/SKILL.md)):** Ground filter transfer functions $H(z)$, STFT windowing trade-offs, convolution complexity, and quantization noise floors in exact signal-processing math.
+- **Rendering & Browser Video Export (`video-render` — [SKILL.md](../Rendering/SKILL.md) & `video-export` — [SKILL.md](../engine%20export/SKILL.md)):** Supply sample-accurate `48 kHz` PCM or `OfflineAudioContext` buffers and verify post-mux A/V sync (`pts_time` delta `< 1 frame`) and codec loudness (`AAC-LC` `192–320 kbps` / `Opus` `160–256 kbps` / `PCM`).
+- **Persistent Preferences (`memory` — [SKILL.md](../Memory/SKILL.md)):** Store user DAW, sample-rate defaults, studio hardware, and target loudness specs in `/areas/` or `/preferences.md`.
 
 ## 9. Final Quality Checklist
 
