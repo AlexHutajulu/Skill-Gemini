@@ -6,23 +6,23 @@ This repository houses **17 synchronized specialist skills**. Whenever one or mo
 
 | Skill ID (`name`) | Path | Primary Domain & Responsibility |
 | :--- | :--- | :--- |
-| `memory` | `Memory/SKILL.md` | Cross-session Markdown memory (`/profile.md`, `/preferences.md`, `/areas/`, `/topics/`, `/people/`) with `[stated]` provenance tags and `[[slug]]` links. |
-| `film-logic` | `Logic/SKILL.md` | Narrative causality, character knowledge maps, 180° spatial geography, continuity matrices, and multi-shot generative AI / animation continuity. |
-| `3d-animation` | `3D animasi/SKILL.md` | End-to-end 3D film studio: OpenUSD, modeling, rigging, 12-principle animation, FX/simulations, MaterialX/OpenPBR lookdev, and ACEScg lighting. |
-| `video-editor` | `Editor/SKILL.md` | Long-form & documentary NLE supervision: ingest, multicam/timecode sync, factual ethics, rough/fine/picture lock, and OTIO/AAF/EDL turnovers. |
-| `film-editor` | `Film/SKILL.md` | Hands-on cinematic cutting (Walter Murch hierarchy), ASL pacing curves, look grading recipes, FFmpeg finishing, and code-video direction (Remotion/GSAP/Canvas). |
-| `promo-editor` | `Editor promosi/SKILL.md` | Portrait-native 9:16 commercial & social ad Creative Director (TikTok, Reels, Shorts): 0–3s hook, safe-zone layout, kinetic captions, and conversion CTA. |
-| `imax-hdr` | `Imax and dolby vision/SKILL.md` | Large-format theatrical framing (1.43:1 / 1.90:1 / 2.39:1), ACES 2.0, SMPTE ST 2084 PQ / HLG, Dolby Vision CMv4.0 dynamic metadata, and SDR trims. |
-| `video-render` | `Rendering/SKILL.md` | Offline/GPU path-tracing, OpenEXR/AOV/Cryptomatte, OCIO v2, mezzanine/AV1/HEVC encoding, and objective `ffprobe`/VMAF full-stream QC. |
-| `video-export` | `engine export/SKILL.md` | Deterministic virtual-time (`t = frame / fps`) browser & headless export: WebCodecs, Mediabunny/`mp4-muxer`, `OfflineAudioContext`, Worker `OffscreenCanvas`, FFmpeg pipe, and `file://` HTML export. |
-| `audio` | `Audio/SKILL.md` | Recording, synthesis/sound design, dialogue post, mixing, mastering, ITU-R BS.1770-5 / EBU R128 loudness, and Dolby Atmos ADM / IAMF spatial audio. |
-| `design` | `Design/SKILL.md` | Brand identity, art direction, graphic/editorial/print/packaging/spatial design, variable typography, and W3C DTCG design token governance. |
-| `ui-ux` | `ui ux/SKILL.md` | Qualitative/quantitative UX research, behavioral analytics, component state machines, WCAG 2.2 + APCA accessibility, Core Web Vitals (INP/LCP/CLS), and dev handoff. |
-| `color` | `warna/SKILL.md` | Perceptual color science (OKLCH, Display P3, APCA/WCAG 2.2), value-first hierarchy, 60-30-10 chroma budgets, lighting/atmosphere, data-viz palettes, and color tokens. |
-| `math` | `Matematika/SKILL.md` | Foundational-to-frontier mathematics, rigorous proofs, Lean 4 / SymPy / SciPy / JAX verification, numerical conditioning, and applied mathematical modeling. |
-| `physics` | `fisika/SKILL.md` | Classical, relativistic, quantum, and astrophysical/cosmological science plus physically based mechanics, optics/light transport, fluids, and acoustics. |
-| `deep-research` | `deep learning/SKILL.md` | Primary-source deep research, independent cross-verification, academic/CVE synthesis, and frontier AI / deep-learning architecture & benchmark evaluation. |
-| `code-audit` | `Audit/SKILL.md` | End-to-end software architecture, security (OWASP Web/API/Mobile/LLM, ASVS v5, supply chain), root-cause remediation, regression verification, and release gates. |
+| `memory` | `memory/SKILL.md` | Cross-session Markdown memory (`/profile.md`, `/preferences.md`, `/areas/`, `/topics/`, `/people/`) with `[stated]` provenance tags and `[[slug]]` links. |
+| `film-logic` | `film-logic/SKILL.md` | Narrative causality, character knowledge maps, 180° spatial geography, continuity matrices, and multi-shot generative AI / animation continuity. |
+| `3d-animation` | `3d-animation/SKILL.md` | End-to-end 3D film studio: OpenUSD, modeling, rigging, 12-principle animation, FX/simulations, MaterialX/OpenPBR lookdev, and ACEScg lighting. |
+| `video-editor` | `video-editor/SKILL.md` | Long-form & documentary NLE supervision: ingest, multicam/timecode sync, factual ethics, rough/fine/picture lock, and OTIO/AAF/EDL turnovers. |
+| `film-editor` | `film-editor/SKILL.md` | Hands-on cinematic cutting (Walter Murch hierarchy), ASL pacing curves, look grading recipes, FFmpeg finishing, and code-video direction (Remotion/GSAP/Canvas). |
+| `promo-editor` | `promo-editor/SKILL.md` | Portrait-native 9:16 commercial & social ad Creative Director (TikTok, Reels, Shorts): 0–3s hook, safe-zone layout, kinetic captions, and conversion CTA. |
+| `imax-hdr` | `imax-hdr/SKILL.md` | Large-format theatrical framing (1.43:1 / 1.90:1 / 2.39:1), ACES 2.0, SMPTE ST 2084 PQ / HLG, Dolby Vision CMv4.0 dynamic metadata, and SDR trims. |
+| `video-render` | `video-render/SKILL.md` | Offline/GPU path-tracing, OpenEXR/AOV/Cryptomatte, OCIO v2, mezzanine/AV1/HEVC encoding, and objective `ffprobe`/VMAF full-stream QC. |
+| `video-export` | `video-export/SKILL.md` | Deterministic virtual-time (`t = frame / fps`) browser & headless export: WebCodecs, Mediabunny/`mp4-muxer`, `OfflineAudioContext`, Worker `OffscreenCanvas`, FFmpeg pipe, and `file://` HTML export. |
+| `audio` | `audio/SKILL.md` | Recording, synthesis/sound design, dialogue post, mixing, mastering, ITU-R BS.1770-5 / EBU R128 loudness, and Dolby Atmos ADM / IAMF spatial audio. |
+| `design` | `design/SKILL.md` | Brand identity, art direction, graphic/editorial/print/packaging/spatial design, variable typography, and W3C DTCG design token governance. |
+| `ui-ux` | `ui-ux/SKILL.md` | Qualitative/quantitative UX research, behavioral analytics, component state machines, WCAG 2.2 + APCA accessibility, Core Web Vitals (INP/LCP/CLS), and dev handoff. |
+| `color` | `color/SKILL.md` | Perceptual color science (OKLCH, Display P3, APCA/WCAG 2.2), value-first hierarchy, 60-30-10 chroma budgets, lighting/atmosphere, data-viz palettes, and color tokens. |
+| `math` | `math/SKILL.md` | Foundational-to-frontier mathematics, rigorous proofs, Lean 4 / SymPy / SciPy / JAX verification, numerical conditioning, and applied mathematical modeling. |
+| `physics` | `physics/SKILL.md` | Classical, relativistic, quantum, and astrophysical/cosmological science plus physically based mechanics, optics/light transport, fluids, and acoustics. |
+| `deep-research` | `deep-research/SKILL.md` | Primary-source deep research, independent cross-verification, academic/CVE synthesis, and frontier AI / deep-learning architecture & benchmark evaluation. |
+| `code-audit` | `code-audit/SKILL.md` | End-to-end software architecture, security (OWASP Web/API/Mobile/LLM, ASVS v5, supply chain), root-cause remediation, regression verification, and release gates. |
 
 ## 2. Shared Cross-Skill Synchronization Contracts
 

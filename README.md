@@ -82,25 +82,25 @@ flowchart TD
 
 ## Skill Directory (Short IDs)
 
-| # | Skill ID (`name`) | Folder | Primary Focus |
+| # | Skill ID (`name`) | Path | Primary Focus |
 |---:|---|---|---|
-| 1 | `3d-animation` | [`3D animasi`](./3D%20animasi/SKILL.md) | End-to-end 3D animation studio: OpenUSD, modeling, rigging, 12-principle animation, FX simulations, MaterialX/OpenPBR, ACEScg lighting |
-| 2 | `audio` | [`Audio`](./Audio/SKILL.md) | Recording, sound design, dialogue post, mixing, mastering, ITU-R BS.1770-5 / EBU R128 loudness, Dolby Atmos ADM / IAMF spatial audio |
-| 3 | `code-audit` | [`Audit`](./Audit/SKILL.md) | Architecture & security audit (OWASP Web/API/Mobile/LLM, ASVS v5), root-cause remediation, regression verification, release gates |
-| 4 | `color` | [`warna`](./warna/SKILL.md) | Perceptual color science (OKLCH, Display P3, WCAG 2.2 & APCA), atmospheric lighting, colorblind-safe data-viz, cross-medium tokens |
-| 5 | `deep-research` | [`deep learning`](./deep%20learning/SKILL.md) | Primary-source deep research, independent cross-verification, academic/CVE synthesis, and frontier AI / deep-learning evaluation |
-| 6 | `design` | [`Design`](./Design/SKILL.md) | Brand identity, art direction, graphic/editorial/print/spatial design, variable typography, W3C DTCG design tokens |
-| 7 | `film-editor` | [`Film`](./Film/SKILL.md) | Emotional cinematic cutting (Walter Murch), ASL pacing curves, color grading recipes, FFmpeg finishing, code-driven video (Remotion/GSAP/Canvas) |
-| 8 | `film-logic` | [`Logic`](./Logic/SKILL.md) | Narrative causality, character knowledge maps, 180° camera geography, continuity matrices, generative AI multi-shot continuity |
-| 9 | `imax-hdr` | [`Imax and dolby vision`](./Imax%20and%20dolby%20vision/SKILL.md) | Large-format cinematography (1.43:1 / 1.90:1 / 2.39:1), ACES 2.0, SMPTE ST 2084 PQ / HLG, Dolby Vision CMv4.0 & SDR trims |
-| 10 | `math` | [`Matematika`](./Matematika/SKILL.md) | Foundational-to-frontier mathematics, rigorous proofs, Lean 4 / SymPy / SciPy / JAX verification, applied modeling |
-| 11 | `memory` | [`Memory`](./Memory/SKILL.md) | Cross-session & cross-skill Markdown memory hub (`/profile.md`, `/preferences.md`, `/areas/`, `/topics/`, `/people/`) with `[stated]` tags |
-| 12 | `physics` | [`fisika`](./fisika/SKILL.md) | Classical, relativistic, quantum, and modern astrophysics/cosmology (JWST, LVK, PTA, EHT, DESI), plus PBR/fluid/acoustic simulation physics |
-| 13 | `promo-editor` | [`Editor promosi`](./Editor%20promosi/SKILL.md) | 9:16 vertical commercial Creative Director (TikTok, Reels, Shorts): 0–3s hooks, safe-zone matrix, kinetic captions, CTA conversion |
-| 14 | `ui-ux` | [`ui ux`](./ui%20ux/SKILL.md) | Qualitative/quantitative UX research, behavioral analytics, 10-state UI components, WCAG 2.2 + APCA, Core Web Vitals, dev handoff |
-| 15 | `video-editor` | [`Editor`](./Editor/SKILL.md) | Long-form & documentary NLE supervision: ingest, multicam sync, documentary ethics, picture lock, OTIO/AAF/EDL turnovers |
-| 16 | `video-export` | [`engine export`](./engine%20export/SKILL.md) | Deterministic offline video export (`t = frame / fps`): WebCodecs, Mediabunny, Worker `OffscreenCanvas`, FFmpeg pipe, `file://` HTML export |
-| 17 | `video-render` | [`Rendering`](./Rendering/SKILL.md) | Offline/GPU path-tracing, OpenEXR/AOV/Cryptomatte, OCIO v2, ProRes/AV1/HEVC encoding, objective `ffprobe`/VMAF QC |
+| 1 | `3d-animation` | [`3d-animation/SKILL.md`](./3d-animation/SKILL.md) | End-to-end 3D animation studio: OpenUSD, modeling, rigging, 12-principle animation, FX simulations, MaterialX/OpenPBR, ACEScg lighting |
+| 2 | `audio` | [`audio/SKILL.md`](./audio/SKILL.md) | Recording, sound design, dialogue post, mixing, mastering, ITU-R BS.1770-5 / EBU R128 loudness, Dolby Atmos ADM / IAMF spatial audio |
+| 3 | `code-audit` | [`code-audit/SKILL.md`](./code-audit/SKILL.md) | Architecture & security audit (OWASP Web/API/Mobile/LLM, ASVS v5), root-cause remediation, regression verification, release gates |
+| 4 | `color` | [`color/SKILL.md`](./color/SKILL.md) | Perceptual color science (OKLCH, Display P3, WCAG 2.2 & APCA), atmospheric lighting, colorblind-safe data-viz, cross-medium tokens |
+| 5 | `deep-research` | [`deep-research/SKILL.md`](./deep-research/SKILL.md) | Primary-source deep research, independent cross-verification, academic/CVE synthesis, and frontier AI / deep-learning evaluation |
+| 6 | `design` | [`design/SKILL.md`](./design/SKILL.md) | Brand identity, art direction, graphic/editorial/print/spatial design, variable typography, W3C DTCG design tokens |
+| 7 | `film-editor` | [`film-editor/SKILL.md`](./film-editor/SKILL.md) | Emotional cinematic cutting (Walter Murch), ASL pacing curves, color grading recipes, FFmpeg finishing, code-driven video (Remotion/GSAP/Canvas) |
+| 8 | `film-logic` | [`film-logic/SKILL.md`](./film-logic/SKILL.md) | Narrative causality, character knowledge maps, 180° camera geography, continuity matrices, generative AI multi-shot continuity |
+| 9 | `imax-hdr` | [`imax-hdr/SKILL.md`](./imax-hdr/SKILL.md) | Large-format cinematography (1.43:1 / 1.90:1 / 2.39:1), ACES 2.0, SMPTE ST 2084 PQ / HLG, Dolby Vision CMv4.0 & SDR trims |
+| 10 | `math` | [`math/SKILL.md`](./math/SKILL.md) | Foundational-to-frontier mathematics, rigorous proofs, Lean 4 / SymPy / SciPy / JAX verification, applied modeling |
+| 11 | `memory` | [`memory/SKILL.md`](./memory/SKILL.md) | Cross-session & cross-skill Markdown memory hub (`/profile.md`, `/preferences.md`, `/areas/`, `/topics/`, `/people/`) with `[stated]` tags |
+| 12 | `physics` | [`physics/SKILL.md`](./physics/SKILL.md) | Classical, relativistic, quantum, and modern astrophysics/cosmology (JWST, LVK, PTA, EHT, DESI), plus PBR/fluid/acoustic simulation physics |
+| 13 | `promo-editor` | [`promo-editor/SKILL.md`](./promo-editor/SKILL.md) | 9:16 vertical commercial Creative Director (TikTok, Reels, Shorts): 0–3s hooks, safe-zone matrix, kinetic captions, CTA conversion |
+| 14 | `ui-ux` | [`ui-ux/SKILL.md`](./ui-ux/SKILL.md) | Qualitative/quantitative UX research, behavioral analytics, 10-state UI components, WCAG 2.2 + APCA, Core Web Vitals, dev handoff |
+| 15 | `video-editor` | [`video-editor/SKILL.md`](./video-editor/SKILL.md) | Long-form & documentary NLE supervision: ingest, multicam sync, documentary ethics, picture lock, OTIO/AAF/EDL turnovers |
+| 16 | `video-export` | [`video-export/SKILL.md`](./video-export/SKILL.md) | Deterministic offline video export (`t = frame / fps`): WebCodecs, Mediabunny, Worker `OffscreenCanvas`, FFmpeg pipe, `file://` HTML export |
+| 17 | `video-render` | [`video-render/SKILL.md`](./video-render/SKILL.md) | Offline/GPU path-tracing, OpenEXR/AOV/Cryptomatte, OCIO v2, ProRes/AV1/HEVC encoding, objective `ffprobe`/VMAF QC |
 
 ---
 
