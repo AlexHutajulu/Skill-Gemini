@@ -2,8 +2,9 @@
   "entries": [
     {
       "path": ".",
-      "exclude": [
-        "^\\..*"
+      "include_only": [
+        "video canvas",
+        "generate video"
       ]
     }
   ]
